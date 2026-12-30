@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EP Training">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; style-src 'self'; script-src 'self'; connect-src 'self'">
+<link rel="icon" href="ep-192.png"><link rel="apple-touch-icon" href="ep-180.png">
+<link rel="manifest" href="app.webmanifest">
+<title>EP Training</title>
+<link rel="stylesheet" href="local.css">
+<script defer src="ep-speed.js"></script><script defer src="local.js"></script>
+</head>
+<body>
+<header class="shell"><div class="wrap bar">
+ <div class="brand"><img src="ep-192.png" width="48" height="48" alt=""><strong>EP</strong><span>TRAINING</span></div>
+ <span class="grow"></span>
+ <span id="connection" class="dot"></span>
+ <button id="language" class="top">EN</button>
+ <button id="settings" class="top"><i data-icon="settings"></i></button>
+</div></header>
+<main class="wrap" id="home">
+ <section class="hero">
+  <svg class="track" viewBox="0 0 590 295" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+   <g fill="none" stroke="#45627c" stroke-width="1.2" transform="translate(510 327) rotate(-19)">
+    <rect x="-308" y="-308" width="1100" height="616" rx="308"/>
+    <rect x="-282" y="-282" width="1048" height="564" rx="282"/>
+    <rect x="-256" y="-256" width="996" height="512" rx="256"/>
+    <rect x="-230" y="-230" width="944" height="460" rx="230" stroke="#ff8c3b" stroke-width="5"/>
+    <rect x="-204" y="-204" width="892" height="408" rx="204"/>
+    <rect x="-178" y="-178" width="840" height="356" rx="178"/>
+    <rect x="-152" y="-152" width="788" height="304" rx="152"/>
+    <rect x="-126" y="-126" width="736" height="252" rx="126"/>
+    <path d="M-10 -310 V-125" stroke="#7990a2" stroke-width="1.5"/>
+    <path d="M-16 -310 V-125" stroke="#7990a2" stroke-width="1.5"/>
+    <circle cx="-115" cy="-199" r="13" fill="#ff8c3b" stroke="none"/>
+    <circle cx="-115" cy="-199" r="6" fill="white" stroke="none"/>
+   </g>
+   <g fill="#b1c9de" font-size="12" font-weight="600" text-anchor="middle" transform="translate(510 327) rotate(-19)">
+    <text y="-291" x="12">8</text><text y="-265" x="12">7</text><text y="-239" x="12">6</text>
+    <text y="-213" x="12" fill="#ff984f">5</text><text y="-187" x="12">4</text><text y="-161" x="12">3</text><text y="-135" x="12">2</text>
+   </g>
+  </svg>
+  <div class="inner">
+   <div class="eyebrow" id="date"></div>
+   <h1 id="title"></h1>
+   <div class="actions"><button id="primary" class="accent"></button><button class="sub" id="secondary"></button></div>
+  </div>
+ </section>
+ <section id="quick" class="quick"></section>
+ <section class="journal">
+  <div class="section"><h2 id="recent"></h2><span class="grow"></span><button class="plain" id="newRecord"></button></div>
+  <div id="logs"></div>
+ </section>
+ <footer><span>EP TRAINING &nbsp; / &nbsp; V2.0.1</span><span class="grow"></span><button class="plain" id="about"></button></footer>
+</main>
+<dialog id="panel"><div class="dialogHead"><h2></h2><button id="close" class="plain" type="button"><i data-icon="close"></i></button></div><div id="detail"></div><p id="error" role="alert" hidden></p></dialog>
+<div role="status" id="toast" hidden></div>
+<noscript>EP Training requires JavaScript.</noscript>
+</body>
+</html>

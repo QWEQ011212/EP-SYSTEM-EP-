@@ -1,0 +1,3806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102a43">
+<title>EP · 快捷启动</title>
+<style>*{box-sizing:border-box}
+:root{color:#102a43;background:#f2f5f8;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--edge:#dce4eb;--muted:#52687b}
+body,figure{margin:0}button,input,a{font:inherit}a{color:#175cb2;text-decoration:none}a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+header{background:#102a43;color:#fff}
+header>div,main{width:min(920px,calc(100% - 48px));margin:auto}
+header>div,.brand,.actions,.files,.devices,form{display:flex;align-items:center;gap:10px}
+header>div{height:62px;gap:16px}header a{margin-left:auto;color:#fff;font-size:14px}
+.brand{font:bold italic 23px Arial,sans-serif;letter-spacing:-.8px;border-right:1px solid #456076;padding-right:16px;gap:6px}.brand svg{width:34px}
+h1{font-size:30px;margin:24px 0 16px;letter-spacing:-.04em}h2{font-size:21px;margin:0 0 16px}
+section{border:1px solid var(--edge);border-radius:14px;background:white;padding:26px 28px;margin:0 0 16px}
+.address{display:grid;grid-template-columns:minmax(0,1fr) 212px;gap:26px;align-items:center}
+aside{border-left:1px solid var(--edge);min-height:188px;text-align:center;padding-left:24px;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.empty{display:grid;gap:14px;place-items:center}.empty svg{width:78px;color:#8c9baa}
+canvas{width:165px;display:block;margin:auto}
+label{display:block;font-weight:650}
+form{margin:10px 0 0}input{min-width:0;width:100%;font-size:16px;padding:11px;border:1px solid #b5c6d4;border-radius:9px}
+button,.actions a{background:#fff;color:#102a43;border:1px solid #ccd9e3;cursor:pointer;padding:9px 16px;border-radius:9px;font-weight:600;min-height:44px;white-space:nowrap}
+button:hover,.actions a:hover{background:#f1f6fa}.primary{background:#f47b24;border-color:#f47b24;min-height:49px}.primary:hover{background:#ff984d}
+:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#hint,.footnote,footer{color:var(--muted);font-size:14px}#hint{min-height:22px;margin:10px 0 0}#hint[data-error]{color:#ac3617}
+output{display:block;font-weight:600;color:#156045;overflow-wrap:anywhere}
+.actions,.files{flex-wrap:wrap;margin-top:10px}.actions a,#copy{color:#1159ae;border:none;background:#edf5ff}
+.devices{flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--edge)}
+.devices button{border:0;color:var(--muted);border-bottom:3px solid transparent;border-radius:0}
+.devices [aria-pressed=true]{color:#102a43;border-bottom-color:#ee721c;background:#fff8f1}
+ol{list-style:none;padding:0;counter-reset:steps}
+li{display:flex;margin:13px 0;gap:13px;align-items:flex-start}
+li:before{content:counter(steps);counter-increment:steps;min-width:25px;line-height:25px;background:#eaf1f8;color:#173c5b;text-align:center;font-weight:700;border-radius:50%;font-size:13px}
+.footnote{border-top:1px solid var(--edge);padding-top:16px;margin-bottom:0}footer{padding-bottom:30px}pre{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere}summary{cursor:pointer}
+@media(max-width:720px){main,header>div{width:calc(100% - 28px)}.address{display:block}aside{border:0;border-top:1px solid var(--edge);padding:14px 0 0;min-height:0;margin-top:18px}aside:has(.empty:not([hidden])){display:none}h1{font-size:24px;margin:16px 0 12px}section{padding:18px}form{flex-wrap:wrap}button.primary{width:100%}.devices{display:grid;grid-template-columns:1fr 1fr}button,.actions a{padding:8px;font-size:14px}.files button{width:100%}header>div{gap:9px}.brand{padding-right:10px}header b{font-size:13px}header a{font-size:13px}li{font-size:16px}input{padding:10px 7px}}
+@media(max-width:350px){header b{display:none}.brand{border:0}}
+header button[data-ep-lang]{min-width:44px;color:white;border:1px solid #9fb6ce;background:transparent;line-height:1;padding:10px}
+@media(max-width:480px){header b{display:none}header>div{gap:10px}header a{font-size:12px}}
+</style>
+
+<script>// Display strings only. A # preserves a number from the source, in order.
+'use strict';
+(()=>{
+const strings={
+  "EP 演练 · 教练": "EP Demo · Coach",
+  "EP 工作台": "EP Workspace",
+  "工作台": "Workspace",
+  "展开或收起主导航": "Expand or collapse navigation",
+  "切换主导航": "Toggle navigation",
+  "导航": "Menu",
+  "查找学员": "Find athlete",
+  "查找": "Find",
+  "学员工作区": "Athlete workspace",
+  "学员": "Roster",
+  "动作库": "Exercises",
+  "训练工具": "Training tools",
+  "工具": "Tools",
+  "资料录入与导入": "Enter or import data",
+  "录入": "Import",
+  "AI 助手": "AI Assistant",
+  "助手": "AI",
+  "账号菜单": "Account menu",
+  "逐风田径队（本地模拟）": "Tailwind TC · Demo",
+  "切换队伍，当前逐风田径队（本地模拟）": "Switch teams. Current team is Tailwind TC (demo)",
+  "上次读取成功 · 最近完整读取 #/#/# #:#:#": "Last sync #/#/# #:#:#",
+  "上次读取成功 · 最近完整读取 #/#/# #:#:#，查看读取状态": "Last sync #/#/# #:#:#. View sync details",
+  "团队页面": "Team pages",
+  "团队概览": "Overview",
+  "训练计划": "Calendar",
+  "周期计划": "Season",
+  "训练监控": "Monitoring",
+  "体测报告": "Testing",
+  "训练历史": "History",
+  "全部学员": "Athletes",
+  "搜索运动员或课程": "Find an athlete or session",
+  "今日待复核": "Review today",
+  "今日待复核 # 人": "Review today · # athletes",
+  "报告中心": "Reports",
+  "打开报告中心": "Open reports",
+  "欢迎使用 EP": "Welcome to EP",
+  "虚拟队伍 · 随时退出": "Practice squad · Leave anytime",
+  "开始跟做": "Start tour",
+  "本次跳过": "Skip for now",
+  "不再提示": "Don't show again",
+  "今天的训练": "Today's training",
+  "# 年 # 月 # 日，星期五": "Friday · #-#-#",
+  "数据报表快捷入口": "Quick reports",
+  "体测对比": "Compare tests",
+  "训练趋势与明细": "Load trends",
+  "查看训练计划": "View schedule",
+  "今日课程": "Sessions today",
+  "节": "sessions",
+  "本周 # 节": "# this week",
+  "今日晨报": "Check-ins",
+  "／ # 人": "/ # athletes",
+  "待提交 # 人": "# pending",
+  "今日回执": "Session logs",
+  "尚无分配": "None assigned",
+  "待复核": "Review",
+  "人": "athletes",
+  "暂停 # 人": "# on hold",
+  "接下来": "Up next",
+  "开始带训": "Start session",
+  "＋ 新建课程": "+ New session",
+  "暂无后续排课": "No upcoming sessions",
+  "可手动编排，或导入已有训练表。": "Build a session or import your training schedule.",
+  "导入资料": "Import data",
+  "查看历史训练": "Training history",
+  "复核事项": "Review queue",
+  "# 人": "# athletes",
+  "全部事项 · #": "All · #",
+  "筛选待复核事项": "Filter reviews",
+  "暂停处理": "On hold",
+  "林澈": "Che Lin",
+  "当前档案有禁跑限制": "Running restriction on file",
+  "晨报 待核 · 最近回执 待核": "Check-in pending · Log pending",
+  "当前档案有禁跑限制。按每节课日期核对已有许可和训练内容。": "Running restriction on file. Check clearance for each session date.",
+  "当日晨报缺失或评分待核实。关键课前请核对本人当前恢复情况。": "Today's check-in is missing or needs review. Verify recovery before a key session.",
+  "近十四日缺少可核对的训练回执。请核对实际完成量与近期恢复情况。": "No verified logs in the past two weeks. Check actual training and recovery.",
+  "查看依据": "View evidence",
+  "查看计划": "View plan",
+  "需要补充": "More info",
+  "顾原": "Yuan Gu",
+  "当日晨报缺失或评分待核实": "Today's check-in needs review",
+  "交给 EP AI": "Ask EP AI",
+  "季川": "Chuan Ji",
+  "陆遥": "Yao Lu",
+  "苏禾": "He Su",
+  "唐宁": "Ning Tang",
+  "近期比赛": "Next races",
+  "周期内暂无后续比赛": "No upcoming races in this cycle",
+  "本周日程": "This week",
+  "按日期打开训练计划": "Open schedule by date",
+  "#-#-# 星期一，# 节课程，打开训练计划": "Mon #-#-#, # sessions. View schedule",
+  "周一": "Mon",
+  "#-#-# 星期二，# 节课程，打开训练计划": "Tue #-#-#, # sessions. View schedule",
+  "周二": "Tue",
+  "#-#-# 星期三，# 节课程，打开训练计划": "Wed #-#-#, # sessions. View schedule",
+  "周三": "Wed",
+  "#-#-# 星期四，# 节课程，打开训练计划": "Thu #-#-#, # sessions. View schedule",
+  "周四": "Thu",
+  "#-#-# 星期五，# 节课程，打开训练计划": "Fri #-#-#, # sessions. View schedule",
+  "周五": "Fri",
+  "#-#-# 星期六，# 节课程，打开训练计划": "Sat #-#-#, # sessions. View schedule",
+  "周六": "Sat",
+  "#-#-# 星期日，# 节课程，打开训练计划": "Sun #-#-#, # sessions. View schedule",
+  "周日": "Sun",
+  "今日及后续暂无排课。": "No upcoming sessions.",
+  "训练回执": "Training logs",
+  "查看回执明细": "View log details",
+  "回执统计范围": "Log date range",
+  "# 天": "# days",
+  "分配人次": "Assignments",
+  "已完成": "Complete",
+  "部分完成": "Partial",
+  "请假等回执": "Excused / other",
+  "待核实": "Unverified",
+  "#/# – #/# · 每人每课计一次，待核含未回报。": "#/# – #/# · One entry per athlete per session. Unreported sessions are unverified.",
+  "训练状态矩阵": "Session status",
+  "暂无可查看的近期课程。": "No recent sessions to display.",
+  "训练图表日期范围": "Chart date range",
+  "近 # 天": "Last # days",
+  "图表运动员": "Chart athletes",
+  "全部运动员": "All athletes",
+  "团队训练图表": "Team trends",
+  "添加图表": "Add chart",
+  "恢复默认图表": "Reset charts",
+  "自定义坐标轴": "Edit axes",
+  "已确认训练组数": "Confirmed sets",
+  "组": "sets",
+  "单位 组": "Unit · sets",
+  "移除": "Remove",
+  "移除图表 已确认训练组数": "Remove confirmed sets chart",
+  "暂无可用数据。": "No data available.",
+  "平均课后 RPE": "Mean session RPE",
+  "单位 RPE": "Unit · RPE",
+  "移除图表 平均课后 RPE": "Remove mean session RPE chart",
+  "正在打开 EP": "Opening EP",
+  "EP 演练 · 运动员": "EP Demo · Athlete",
+  "逐风田径队（本地模拟） · 田径 · #米组": "Tailwind TC · Track · # m",
+  "我的训练": "My training",
+  "晨报日期": "Check-in date",
+  "#-#-#（今天）": "#-#-# (today)",
+  "晨报": "Check-in",
+  "#-#-# · 待填写": "#-#-# · Not submitted",
+  "填写晨报 · #-#": "Check in · #-#",
+  "查看历史晨报": "Previous check-ins",
+  "记录日期": "Log date",
+  "全部日期": "All dates",
+  "晨报记录日期": "Recorded on",
+  "正面人体部位": "Body map, front",
+  "右": "Right",
+  "正面": "Front",
+  "左": "Left",
+  "背面人体部位": "Body map, back",
+  "背面": "Back",
+  "所选晨报没有可定位的酸痛部位。": "No soreness location was recorded for this check-in.",
+  "训练周历": "Weekly schedule",
+  "上一周": "Previous week",
+  "下一周": "Next week",
+  "今天": "Today",
+  "选择训练日期": "Choose date",
+  "#-#-# 星期一，# 节课": "Mon #-#-#, # sessions",
+  "一": "M",
+  "#-#-# 星期二，# 节课": "Tue #-#-#, # sessions",
+  "二": "T",
+  "#-#-# 星期三，# 节课": "Wed #-#-#, # sessions",
+  "三": "W",
+  "#-#-# 星期四，# 节课": "Thu #-#-#, # sessions",
+  "四": "T",
+  "#-#-# 星期五，# 节课": "Fri #-#-#, # sessions",
+  "五": "F",
+  "#-#-# 星期六，# 节课": "Sat #-#-#, # sessions",
+  "六": "S",
+  "#-#-# 星期日，# 节课": "Sun #-#-#, # sessions",
+  "日": "S",
+  "今日训练": "Today",
+  "今天及后续暂无已发布的训练。": "No upcoming sessions have been released.",
+  "【模拟】# 米起跑与加速": "# m starts & acceleration",
+  "待确认": "Pending",
+  "【模拟】专项重复跑": "Race-specific repeats",
+  "【模拟】背蹲与力量维持": "Back squat & maintenance",
+  "【模拟】力量技术回收": "Strength technique",
+  "手机工作台": "Mobile workspace",
+  "今日": "Today",
+  "计划": "Plan",
+  "饮食": "Meals",
+  "本人训练助手": "My training assistant",
+  "我的账号与设置": "My account and settings",
+  "我的": "Me",
+  "跑项参考": "Running guide",
+  "新建周计划": "Plan week",
+  "在 #-#-# 新建课程": "New session on #-#-#",
+  "新建课程": "New session",
+  "开始团队训练": "Train team",
+  "更多 ▾": "More ▾",
+  "更多排课操作": "More scheduling options",
+  "团队": "Team",
+  "小组": "Group",
+  "个人": "Athlete",
+  "多人对比": "Compare",
+  "批量编辑": "Bulk edit",
+  "当日详情": "Day details",
+  "排程复核": "Review",
+  "上一页": "Previous",
+  "下一页": "Next",
+  "查看范围": "Date range",
+  "# 周": "# wk",
+  "月": "Month",
+  "跳转到日期": "Go to date",
+  "# 周 · # 天 · # 节课程": "# wk · # days · # sessions",
+  "已选": "Selected",
+  "#-# 周五": "Fri #-#",
+  "紧凑视图": "Compact",
+  "# 周训练周历": "Schedule · # wk",
+  "第 # 周": "Week #",
+  "周历": "Calendar",
+  "# 节课程": "# sessions",
+  "# 节": "# sessions",
+  "#-#-# 新建课程": "New session · #-#-#",
+  "课程编排": "Session builder",
+  "关闭课程编排": "Close builder",
+  "第 # 步 · 编排处方 · #-#-# · 逐风田径队（本地模拟） · 待选学员": "Step # · Plan · #-#-# · Tailwind TC (demo) · Choose athletes",
+  "新建训练课程": "Create session",
+  "处方汇总": "Session totals",
+  "动作": "Exercise",
+  "计划剂量": "Planned dose",
+  "# 组": "# sets",
+  "草稿中已填重量的计次动作，按组数 × 次数 × 重量合计。不含计时动作与个人换算。": "Sets × reps × weight for loaded exercises. Excludes timed work and individual conversions.",
+  "已填负重总量": "Planned tonnage",
+  "处方表格": "Prescription table",
+  "创建组合": "Create block",
+  "撤销": "Undo",
+  "撤销编辑": "Undo edit",
+  "恢复": "Redo",
+  "恢复编辑": "Redo edit",
+  "训练环节": "Blocks",
+  "快速定位课程环节": "Jump to block",
+  "主训练": "Main set",
+  "定位主训练，# 个动作": "Jump to main set, # exercises",
+  "课时 · 预估 # 分钟": "Est. # min",
+  "添加环节": "Add block",
+  "参训人员": "Athletes",
+  "个人剂量": "Individual targets",
+  "AI 辅助填写": "Fill with AI",
+  "本次记录原文": "Original notes",
+  "识别填写内容": "Extract fields",
+  "课程信息": "Session details",
+  "课程名称": "Session name",
+  "站立起跑 · 个人速度目标": "Standing start · Personal targets",
+  "例如 下肢力量训练": "e.g. Lower-body strength",
+  "计划分钟（选填）": "Minutes (optional)",
+  "开始时间（选填）": "Start (optional)",
+  "目标 RPE（#–#）": "Target RPE (#–#)",
+  "训练目标（选填）": "Goal (optional)",
+  "逐人核对同程相对速度": "Check individual speed over the same distance",
+  "写下本课的重点": "Focus for this session",
+  "训练编排": "Programming",
+  "# 个动作": "# exercises",
+  "＋ 添加动作": "+ Add exercise",
+  "为 主训练 添加动作": "Add to main set",
+  "直道加速跑": "Straight-line acceleration",
+  "拖动排序": "Drag to reorder",
+  "编辑 直道加速跑 的处方，# 组 × # 秒，歇 # 秒": "Edit acceleration, # sets × # s, rest # s",
+  "# 组 × # 秒": "# sets × # s",
+  "歇 # 秒": "Rest # s",
+  "处方类型": "Format",
+  "基础组次或计时": "Sets or timed work",
+  "组数": "Sets",
+  "减少组数": "Fewer sets",
+  "组数（组）": "Sets",
+  "增加组数": "More sets",
+  "每组时长": "Set duration",
+  "减少每组时长": "Shorter set",
+  "每组时长（秒）": "Set duration (s)",
+  "秒": "s",
+  "增加每组时长": "Longer set",
+  "直道加速跑的计量方式": "Acceleration measure",
+  "次数": "Reps",
+  "计时": "Time",
+  "更多设置": "More options",
+  "重量未填 · 间歇 # 秒": "No load entered · Rest # s",
+  "替换动作": "Replace",
+  "替换 直道加速跑": "Replace acceleration",
+  "移除动作": "Remove exercise",
+  "移除 直道加速跑": "Remove acceleration",
+  "预估 # 分钟": "Est. # min",
+  "间歇 # 秒 · 转换估计 # 秒": "Rest # s · Transitions ~# s",
+  "工作段按目标用时。只计已编排的动作。": "Based on target times for scheduled exercises only.",
+  "添加训练环节": "Add training block",
+  "＋ 添加训练环节": "+ Add block",
+  "课程动作库": "Exercise library",
+  "复核": "Review",
+  "选择动作": "Select exercise",
+  "添加到": "Add to",
+  "选择课程动作": "Choose exercises",
+  "搜索动作、别名、器械或部位": "Search by name, equipment or muscle",
+  "搜索动作": "Search exercises",
+  "动作来源": "Source",
+  "全部动作": "All exercises",
+  "最近用过": "Recent",
+  "动作分类与部位": "Type & body area",
+  "不限分类": "All types",
+  "按器械筛选": "Filter by equipment",
+  "不限器械": "All equipment",
+  "徒手": "Bodyweight",
+  "杠铃": "Barbell",
+  "药球": "Medicine ball",
+  "更多": "More",
+  "展开更多器械": "More equipment",
+  "进阶筛选": "Advanced filters",
+  "大图": "Cards",
+  "切换到大图": "Show cards",
+  "清除筛选": "Clear filters",
+  "动作搜索结果": "Results",
+  "查看直道加速跑的动作详情": "View acceleration details",
+  "跑道、光电计时 · 次数 / 计时": "Track, timing gates · Reps / time",
+  "已添加直道加速跑": "Acceleration added",
+  "已添加 # 个动作": "# added",
+  "已选 # 个": "# selected",
+
+  "添加动作": "Add exercise",
+  "检查课程": "Check session",
+  "继续分配": "Assign athletes",
+  "# 趟": "# runs",
+  "课时 · 待核 · 已知至少 # 秒": "Time unverified · At least # s",
+  "编辑 直道加速跑 的处方，# 组 × # 趟 × # 米 · 站立式 · # % 本人同程速度 · 趟休 # 秒 · 组休 # 秒": "Edit acceleration, # sets × # reps × # m · Standing · #% of personal pace · # s between reps · # s between sets",
+  "# 组 × # 趟 × # 米 · 站立式 · # % 本人同程速度 · 趟休 # 秒 · 组休 # 秒": "# sets × # reps × # m · Standing · #% speed · # s rep rest · # s set rest",
+  "跑段与间歇": "Runs & recovery",
+  "每趟目标段（米）": "Distance per rep (m)",
+  "必填": "Required",
+  "起跑方式": "Start",
+  "站立式": "Standing",
+  "强度口径": "Intensity basis",
+  "本人同程平均速度（%）": "Personal speed (%)",
+  "高速量标记": "High-speed flag",
+  "待核": "Pending",
+  "本人速度（%）": "Speed (%)",
+  "如 #": "e.g. #",
+  "区间上限（%）": "Upper limit (%)",
+  "单一目标留空": "Blank for one target",
+  "按本人近 # 天同程同起跑的最近有效计时换算。目标秒数 = 实测秒数 ÷ 速度比例。峰值速度和比赛目标不参与。": "Uses the latest valid time for this distance and start in the last # days. Target time = tested time ÷ speed fraction. Excludes peak speed and race goals.",
+  "指定测试规程": "Test protocol",
+  "存在多种计时规程时填写原文": "If protocols differ, enter the exact protocol",
+  "每组趟数": "Runs per set",
+  "不分组留空": "Blank if ungrouped",
+  "组间恢复（秒）": "Set rest (s)",
+  "分组时必填": "Required for sets",
+  "恢复方式": "Recovery type",
+  "选填": "Optional",
+  "动作标准、助跑与减速区": "Standards, run-in & run-out",
+  "最低动作合格趟数": "Minimum clean reps",
+  "另填观察标准": "Enter quality criteria",
+  "额外助跑（米/趟）": "Run-in (m/rep)",
+  "额外减速（米/趟）": "Run-out (m/rep)",
+  "两段合计用时（秒/趟）": "Combined extra time (s/rep)",
+  "不确定请留空": "Blank if unknown",
+  "总趟数是上限。动作质量需逐趟核对。助跑和减速只填目标段外的距离，计入总跑量，不能直接计作实测高速。此处用时不含间歇。": "Reps are capped. Check form on each run. Extra distances count toward total distance only. Exclude recovery from the extra time.",
+  "目标 RPE": "Target RPE",
+  "强度依据或训练目的": "Intensity reference or goal",
+  "本人同距离站立式光电计时": "Same distance, standing start, electronic gates",
+  "技术与观察重点": "Technique cues",
+  "保持放松，固定起止线": "Stay relaxed. Keep the same start and finish.",
+  "停止或复评条件": "Stop or review if",
+  "动作失控或不适时停止本段并报告": "Stop and report discomfort or loss of control.",
+  "总趟数": "Total reps",
+  "总趟数（趟）": "Total running reps",
+  "趟": "runs",
+  "趟间恢复": "Rep rest",
+  "减少组间休息": "Less set rest",
+  "趟间恢复（秒）": "Rep rest (s)",
+  "增加组间休息": "More set rest",
+  "技术提示": "Coaching cues",
+  "↑ 上移": "↑ Move up",
+  "上移": "Move up",
+  "上移 直道加速跑": "Move acceleration up",
+  "↓ 下移": "↓ Move down",
+  "下移": "Move down",
+  "下移 直道加速跑": "Move acceleration down",
+  "待核 · 已知至少 # 秒": "Check · At least # s",
+  "跑量 # 米 · 间歇 # 秒 · 转换估计 # 秒": "# m · Rest # s · Transitions ~# s",
+  "跑段或单段用时待核": "Confirm distance or time",
+  "# 米 · 站立式 · #%": "# m · Standing · #%",
+  "本人同程平均速度": "Personal mean speed",
+  "选择参训人员后逐人计算目标。": "Select athletes to calculate individual targets.",
+  "第 # 步 · 分配课程": "Step # · Assign",
+  "顾原 · #-#-# 历史晨报，训练日需复核 · 模拟晨报。 苏禾 · #-#-# 历史晨报，训练日需复核 · 模拟晨报。": "Yuan Gu · #-#-# check-in. Recheck on session day. He Su · #-#-# check-in. Recheck on session day. Demo data.",
+  "分配课程": "Assign session",
+  "训练日期": "Session date",
+  "搜索参训人员": "Find athletes",
+  "姓名或运动员编号": "Name or athlete ID",
+  "# 秒 · # 米/秒": "# s · # m/s",
+  "#-#-# · 实测 # 秒 ÷ #% · 同一室外合成跑道直道，站立起跑，固定起止线，光电计时 · v#": "#-#-# · Test # s ÷ #% · Outdoor synthetic straight, standing start, fixed lines, timing gates · v#",
+  "返回编排": "Back to builder",
+  "预览待发布课程": "Preview session",
+  "正在读取数据 · 最近完整读取 #/#/# #:#:#": "Reading data · Last sync #/#/# #:#:#",
+  "正在读取数据 · 最近完整读取 #/#/# #:#:#，查看读取状态": "Reading data · Last sync #/#/# #:#:#. View status",
+  "读取中": "Syncing",
+  "第 # 步 · 核对草稿 · #-#-#": "Step # · Check draft · #-#-#",
+  "# 人 · # 个动作 · # 分钟": "# athletes · # exercises · # min",
+  "训练安排": "Session plan",
+  "预估 # 分钟 · 可核 #/# 人": "Est. # min · Verified for #/# athletes",
+  "· # 组 × # 趟 × # 米": "· # sets × # reps × # m",
+  "强度": "Intensity",
+  "站立式 · #% 本人同程平均速度": "Standing · #% of personal mean speed",
+  "趟间 # 秒 · 组间 # 秒": "Rep rest # s · Set rest # s",
+  "依据": "Basis",
+  "技术": "Technique",
+  "停止": "Stop",
+  "返回分配": "Back to athletes",
+  "保存待审草稿": "Save for review",
+  "‹ 返回训练计划": "‹ Calendar",
+  "查看本课报表": "Session report",
+  "重新审查": "Review again",
+  "课程状态 · 草稿": "Draft",
+  "#-#-# · # 位已分配 · # 组已确认": "#-#-# · # assigned · # sets logged",
+  "服务端课程审查": "Release review",
+  "基础校验完成，等待教练批准。": "Checks complete. Waiting for coach approval.",
+  "# 人 · # 组 · 可核算最少 # 分钟": "# athletes · # sets · At least # min",
+  "个人速度目标 · 服务端复核": "Individual targets · Server check",
+  "每趟目标 # 秒 · # 米/秒": "# s per rep · # m/s",
+  "# 名参训运动员当日晨报缺失或评分待核实。关键课前请核对本人当前恢复情况。": "# athletes need a current check-in. Confirm recovery before a key session.",
+  "# 名参训运动员近十四日缺少可核对的训练回执。请核对实际完成量与近期恢复情况。": "# athletes have no verified logs in the past two weeks. Check recent training and recovery.",
+  "批准并下发": "Approve & release",
+  "共享训练安排": "Shared plan",
+  "直道加速跑 · # 趟 · # 米 · #% 同程平均速度 · 逐人换算 · 趟间休息 # 秒 · 跑段与间歇 · 站立式 · # 组 × # 趟 · 组间 # 秒 · 本人同程平均速度 #% · 依据 本人同距离站立式光电计时 · 提示 保持放松，固定起止线 · 停止或复评 动作失控或不适时停止本段并报告": "Acceleration · # reps · # m · #% mean speed · Individual targets · Rep rest # s · Standing · # sets × # reps · Set rest # s · #% of personal mean speed · Same distance and standing start with timing gates. Stay relaxed and use fixed lines. Stop and report discomfort or loss of control.",
+  "逐组实绩": "Set log",
+  "暂无服务端已确认的逐组实绩。": "No verified sets yet.",
+  "课后反馈": "Session feedback",
+  "暂无课后反馈。": "No feedback yet.",
+  "EP 训练工作台": "EP Training Workspace",
+  "课程状态 · 已发布": "Released",
+  "跑段执行": "Run log",
+  "顾原 · 直道加速跑": "Yuan Gu · Acceleration",
+  "确认实跑": "Confirmed runs",
+  "未知": "Unknown",
+  "计时 / 实跑": "Timed / run",
+  "目标内 / 计时": "On target / timed",
+  "个人处方 v# · 每趟目标 # 秒 · # 米/秒 · 本人 # 米实测 # 秒 ÷ #% · #-#-# · 同一室外合成跑道直道，站立起跑，固定起止线，光电计时 · 计划间歇 # 秒": "Personal plan v# · # s per rep · # m/s · # m test in # s ÷ #% · #-#-# · Outdoor synthetic straight, standing start, fixed lines, timing gates · Rest # s",
+  "苏禾 · 直道加速跑": "He Su · Acceleration",
+  "按已确认的逐趟记录统计。未计时不代表少跑，缺少记录时请先核实。": "Based on confirmed runs. A missing time does not mean a missed run. Check gaps before adjusting.",
+  "首发时已核对课程及个人处方生效 · 修订 #": "Session and individual targets verified · Revision #",
+  "业务回读与运动员确认分开核对。": "Check delivery and athlete acknowledgment separately.",
+  "查看运动员确认情况": "Check acknowledgments",
+  "调整个人处方": "Edit individual targets",
+  "历史": "History",
+  "晨报日期和历史": "Check-in date and history",
+  "今日任务": "Today",
+  "#-#-# · 时间待核 · 课程 v# · 修订 #": "#-#-# · Time pending · Session v# · Rev #",
+  "逐人核对同程相对速度 · # 分钟": "Individual speed targets · # min",
+  "# 趟 × # 米 · 站立式 · 处方 v#": "# × # m · Standing · Plan v#",
+  "每趟目标 # 秒": "# s per rep",
+  "#% 本人同程平均速度 · # 米/秒": "#% of personal mean speed · # m/s",
+  "趟间 # 秒 · 每组 # 趟 · 组间 # 秒": "# s between reps · # per set · # s between sets",
+  "停止条件 · 动作失控或不适时停止本段并报告": "Stop and report discomfort or loss of control.",
+  "本人实测 # 秒 · #-#-#": "Your test · # s · #-#-#",
+  "同一室外合成跑道直道，站立起跑，固定起止线，光电计时 · 体测版本 #": "Outdoor synthetic straight, standing start, fixed lines, timing gates · Test v#",
+  "教练依据 · 本人同距离站立式光电计时": "Coach reference · Standing start with timing gates over the same distance",
+  "进入训练": "Open session",
+  "· #-#-# 时间待核": "· #-#-# Time pending",
+  "询问 EP AI": "Ask EP AI",
+  "饮食安排": "Meal plan",
+  "#-#-# 星期五，# 节课，有课程待确认": "Fri #-#-#, # sessions, acknowledgment pending",
+  "# 课": "# sessions",
+  "返回": "Back",
+  "#-#-# · 已发布": "#-#-# · Released",
+  "本课安排": "Session plan",
+  "# 个动作 · # 组 · # 分钟": "# exercises · # sets · # min",
+  "已确认趟数": "Confirmed reps",
+  "已确认 # / # 趟": "# / # runs confirmed",
+  "查看同日饮食": "View meals",
+  "# 趟 · # 米 · #% 同程平均速度 · 每趟目标 # 秒 · # 米/秒 · 趟间恢复 # 秒 · 跑段与间歇 · 站立式 · # 组 × # 趟 · 组间 # 秒 · 本人同程平均速度 #% · 依据 本人同距离站立式光电计时 · 提示 保持放松，固定起止线 · 停止或复评 动作失控或不适时停止本段并报告 · 本人实测 # 秒 · #-#-# · 同一室外合成跑道直道，站立起跑，固定起止线，光电计时": "# runs · # m · #% mean speed · # s per rep · # m/s · Rep rest # s · Standing · # sets × # reps · Set rest # s · #% personal mean speed · Same distance and standing start with gates. Stay relaxed. Use fixed start and finish lines. Stop and report discomfort or loss of control. Your test · # s · #-#-# · Outdoor synthetic straight, electronic gates",
+  "正在核对课次和个人版本…": "Verifying your version…",
+  "确认收到本版": "Confirm receipt",
+  "查看签收状态": "Check receipt",
+  "记录课后反馈": "Log feedback",
+  "开始引导 →": "Start guide →",
+  "本版已确认 # / # 人 · 课程修订 #": "# / # confirmed · Session revision #",
+  "刷新运动员回执": "Refresh receipts",
+  "苏禾 · 待本人确认 · v# · 未见确认实绩": "He Su · Pending · v# · No confirmed log",
+  "顾原 · 已确认收到 #/#/# #:#:# · v# · 未见确认实绩": "Yuan Gu · Received #/#/# #:#:# · v# · No confirmed log",
+  "已确认收到 · #/#/# #:#:# · 课程修订 # · 个人处方 v#": "Received · #/#/# #:#:# · Session rev # · Personal plan v#",
+  "本次带训累计（含休息）": "Elapsed including rest",
+  "动作 # / # · 记录本组": "Exercise # / # · Log set",
+  "第 # / # 组 · # 米 · #% 同程平均速度 · 每趟目标 # 秒 · # 米/秒": "Set # / # · # m · #% mean speed · # s per rep · # m/s",
+  "ⓘ 动作说明": "ⓘ Instructions",
+  "第 # 组实绩": "Set # results",
+  "本趟实际用时（秒）": "Time for this rep (s)",
+  "本趟实跑距离（米，选填）": "Distance run (m, optional)",
+  "未核对时留空": "Blank if unverified",
+  "实际计时方式（选填）": "Timing method (optional)",
+  "已核对，与处方基准同规程": "Verified · Same protocol",
+  "实际计时方式": "Timing method",
+  "基准 · 同一室外合成跑道直道，站立起跑，固定起止线，光电计时。起跑、场地及计时条件一致才选同规程。": "Use “Same protocol” only for the same outdoor synthetic straight, standing start, fixed lines and timing gates.",
+  "动作自评（选填）": "Technique (optional)",
+  "达到动作标准": "Standard met",
+  "动作自评": "Technique",
+  "已完成，未计时": "Completed without timing",
+  "本组 RPE（选填）": "Set RPE (optional)",
+  "确认第 # 组": "Confirm set #",
+  "第 # 组已收到服务端确认并读回。": "Set # saved and verified.",
+  "#-#-# · 进行中": "#-#-# · In progress",
+  "上一组已确认": "Last set confirmed",
+  "组间休息": "Set rest",
+  "计划休息 # 秒，也可提前开始。": "Scheduled rest # s. You can start early.",
+  "已记录 # 趟 · 其中 # 趟有计时": "# runs logged · # timed",
+  "暂停": "Pause",
+  "提前开始第 # 组 →": "Start set # early →",
+  "# 髋、大腿（未细分），查看记录": "# Hip or thigh, see log",
+  "髋、大腿（未细分）": "Hip or thigh, unspecified",
+
+  "#-#-# · # 条": "#-#-# · # entries",
+  "模拟：行走负重仍痛，尚未取得复跑许可。": "Demo · Pain on weight-bearing. No clearance to resume running.",
+  "【模拟】上肢与核心（禁跑）": "Upper body & core · No running",
+  "调整 AI 侧栏宽度": "Resize AI panel",
+  "模型连接": "Model connection",
+  "关闭 AI 调用": "Turn off AI calls",
+  "仅对当前浏览器、账号和队伍生效。关闭后可继续手动排课和查阅记录。": "Applies only to this browser, account and team. You can still plan and review sessions manually.",
+  "教练笔记": "Coach notes",
+  "历史对话": "Conversations",
+  "新对话": "New chat",
+  "展开工作台": "Expand workspace",
+  "关闭 AI 工作台": "Close AI workspace",
+  "任务对话": "Conversation",
+  "当前训练对象与已同步记录": "Current athletes and synced records",
+  "全队 · # 人": "Team · # athletes",
+  "近 # 日完成": "Last # days",
+  "暂无分配": "No assignments",
+  "有暂停项": "Items on hold",
+  "查看统计依据": "How this is counted",
+  "工作台已读记录 · 近 # 日按分配课次统计，部分完成 # 课，待核 # 课。暂停项取自当前晨报、反馈和训练限制，分段复评另见今日工作。": "Synced assignments over # days. Partial · #. Unverified · #. Holds reflect check-ins, feedback and restrictions. See Today for split reviews.",
+  "打开训练日历": "Open calendar",
+  "查看体测": "View tests",
+  "从训练任务开始": "How can I help?",
+  "填入示例，编辑后再发送": "Select an example, then edit before sending",
+  "安排下周训练": "Plan next week",
+  "查看训练负荷": "Check training load",
+  "解读体测结果": "Explain test results",
+  "训练模板库": "Session templates",
+  "全队": "Team",
+  "训练范围 · 全队": "Scope · Team",
+  "默认 ·": "Default ·",
+  "训练对象": "Athlete selection",
+  "教练计划参考": "Reference plan",
+  "正在加载参考…": "Loading references…",
+  "等待林澈提交今天的晨报": "Wait for Che Lin's check-in today",
+  "给 EP AI 发送消息…": "Message EP AI…",
+  "训练任务": "Training request",
+  "添加内容与快捷任务": "Add files or quick tasks",
+  "发送": "Send",
+  "返回总览": "Overview",
+  "资料录入": "Data entry",
+  "录入方式": "Entry method",
+  "手动填写": "Manual",
+  "AI 整理": "AI-assisted",
+  "记录 #": "Entry #",
+  "资料类型": "Record type",
+  "运动员本人晨报": "Athlete check-in",
+  "运动员 *": "Athlete *",
+  "林澈 · SIM#": "Che Lin · SIM#",
+  "日期 *": "Date *",
+  "打开运动员本人晨报": "Open athlete check-in",
+  "＋ 添加记录": "+ Add entry",
+  "资料导入": "Import data",
+  "选择文件": "Choose file",
+  "复核记录": "Review records",
+  "提交结果": "Results",
+  "选择待导入资料": "Choose a data type",
+  "运动员名册": "Roster",
+  "下载 Excel 模板": "Excel template",
+  "选择或拖入 Excel 工作簿": "Select or drop a workbook",
+  "支持 .xlsx、.xls 和 .csv · 每次最多 # 条": ".xlsx, .xls or .csv · Up to # rows",
+  "在「运动员名册」工作表从第 # 行填写，每行一条。": "Start in row # of the roster sheet, one record per row.",
+  "写入队伍 · 逐风田径队（本地模拟）": "Destination · Tailwind TC (demo)",
+  "团队训练数据": "Team training data",
+  "你": "You",
+  "等待运动员本人晨报 还有 # 步待处理，可选择对应选项继续。 等待运动员本人晨报 请在表单核对并保存资料，选择将回执用于原任务，再回到对话继续。依赖新资料的步骤正在等待。": "Waiting for the athlete. # steps remain. Check the form, save it, link the record and return to this conversation. Dependent steps are paused.",
+  "已保留录入任务。继续时会从当前队伍重新核对业务回执。": "Task saved. EP will recheck the team's records when you resume.",
+  "继续任务": "Resume",
+  "核对「等待运动员本人晨报」并继续": "Check the athlete's submission and continue",
+  "继续原组合任务": "Resume original task",
+  "待调整": "Pending",
+  "处理记录 · # 步": "Activity · # steps",
+  "执行步骤": "Task steps",
+  "第 #／# 步 · 等待运动员本人晨报，未完成": "Step #/# · Waiting for athlete check-in",
+  "第 #／# 步 · 等待运动员本人晨报": "Step #/# · Athlete check-in",
+  "任务结果": "Result",
+  "还有 # 步待处理，可选择对应选项继续。": "# steps remain. Select an action to continue.",
+  "等待运动员本人晨报": "Await athlete check-in",
+  "林澈 · #-#-# 正在等待运动员本人提交。在学员端「今日训练 → 晨报」完成后，回到原任务核对。": "Che Lin · #-#-# · Waiting for the athlete. Once submitted under Today → Check-in, return here to verify.",
+  "重新核对运动员晨报并继续": "Recheck and continue",
+  "自动使用最近的可用计划": "Use latest available plan",
+  "继续交代训练任务…": "Continue the task…",
+  "本次填写范围": "Scope",
+  "睡眠时长（小时）": "Sleep (hours)",
+  "睡眠质量": "Sleep quality",
+  "未填写": "Not entered",
+  "酸痛程度": "Soreness",
+  "疲劳程度": "Fatigue",
+  "酸痛部位（可多选）": "Sore areas (select all that apply)",
+  "按名称选部位": "Select by name",
+  "请选择": "Choose",
+  "胸部": "Chest",
+  "腹部": "Abdomen",
+  "右肩": "Right shoulder",
+  "左肩": "Left shoulder",
+  "右肘": "Right elbow",
+  "左肘": "Left elbow",
+  "右手腕": "Right wrist",
+  "左手腕": "Left wrist",
+  "右大腿": "Right thigh",
+  "左大腿": "Left thigh",
+  "右膝": "Right knee",
+  "左膝": "Left knee",
+  "右脚踝": "Right ankle",
+  "左脚踝": "Left ankle",
+  "颈部": "Neck",
+  "上背": "Upper back",
+  "下背": "Lower back",
+  "右髋": "Right hip",
+  "左髋": "Left hip",
+  "右小腿": "Right calf",
+  "左小腿": "Left calf",
+  "备注": "Notes",
+  "晨间自评平稳，今日场地调整，请教练核对。": "Feeling steady this morning. Please check the venue change.",
+  "例如出现的时间、动作或感受": "When did you notice it? What were you doing?",
+  "提交晨报 · #-#-#": "Submit check-in · #-#-#",
+  "收起": "Collapse",
+  "晨报已收到服务端确认。": "Check-in confirmed by server.",
+  "#-#-# · 已提交": "#-#-# · Submitted",
+  "更正晨报 · #-#": "Correct check-in · #-#",
+  "查看晨报部位记录": "View body map",
+  "第 #／# 步 · 等待运动员本人晨报，已完成": "Step #/# · Check-in received",
+  "林澈 · #-#-# 的本人晨报已从业务端读回，版本 #。": "Che Lin · #-#-# · Check-in verified. Version #.",
+  "返回团队概览": "Team overview",
+  "学员页面": "Athlete pages",
+  "档案": "Profile",
+  "个人计划": "Personal calendar",
+  "第 # 步 · 编排处方 · #-#-# · 逐风田径队（本地模拟） · 林澈": "Step # · Plan · #-#-# · Tailwind TC (demo) · Che Lin",
+  "参训人员 · #": "Assigned · #",
+  "林澈 · 仅限无痛坐卧位上肢和轻核心，请逐项核对。限制跑步（#-#-# 起）。#-#-# 历史晨报，训练日需复核 · 髋、大腿（未细分）、模拟：行走负重仍痛，尚未取得复跑许可。": "Che Lin · Review each exercise. Cleared only for pain-free seated or lying upper-body work and light core work. No running from #-#-#. Recheck the #-#-# report on session day. Hip or thigh pain with walking. No clearance to run.",
+  "上肢力量 · 卧推动作控制": "Upper body · Bench press",
+  "控制上肢发力和杠铃轨迹": "Control the bar path",
+  "此环节还没有动作，从动作库选择即可添加。": "Choose an exercise from the library to start this block.",
+  "杠铃卧推": "Barbell bench press",
+  "查看杠铃卧推的动作详情": "View bench press details",
+  "杠铃、卧推架": "Barbell, bench rack",
+  "选择杠铃卧推": "Select barbell bench press",
+  "编辑 杠铃卧推 的处方，# 组 × # 次，# kg · 歇 # 秒": "Edit bench press, # sets × # reps, # kg · Rest # s",
+  "# 组 × # 次": "# sets × # reps",
+  "# kg · 歇 # 秒": "# kg · Rest # s",
+  "每组次数": "Reps per set",
+  "减少每组次数": "Fewer reps",
+  "每组次数（次）": "Reps per set",
+  "次": "reps",
+  "增加每组次数": "More reps",
+  "杠铃卧推的计量方式": "Bench press measure",
+  "按次数": "Reps",
+  "# kg · 间歇 # 秒": "# kg · Rest # s",
+  "重量（kg）": "Weight (kg)",
+  "组间休息（秒）": "Set rest (s)",
+  "超级组编号": "Superset ID",
+  "上移 杠铃卧推": "Move bench press up",
+  "下移 杠铃卧推": "Move bench press down",
+  "替换 杠铃卧推": "Replace bench press",
+  "移除 杠铃卧推": "Remove bench press",
+  "含按次估时。只计已编排的动作。": "Includes estimated time per rep for scheduled exercises only.",
+  "杠铃、卧推架 · 次数": "Barbell, bench rack · Reps",
+  "已添加杠铃卧推": "Bench press added",
+  "杠铃卧推 · # 组 · # 次 · 负重 # kg · 组间休息 # 秒": "Bench press · # sets · # reps · # kg · Rest # s",
+  "课程已保存为待审草稿。": "Draft saved for review.",
+  "审查课程": "Review session",
+  "控制上肢发力和杠铃轨迹 · # 分钟": "Control the bar path · # min",
+  "当前有跑步限制。涉及跑步的动作先请教练确认。": "Running restriction. Check with your coach before any running exercise.",
+  "# 组 · # 次 · 负重 # kg · 间歇 # 秒 · 处方 v#": "# sets · # reps · # kg · Rest # s · Plan v#",
+  "查看课程": "View session",
+  "林澈 · 待本人确认 · v# · 未见确认实绩": "Che Lin · Pending · v# · No confirmed log",
+  "已确认组数": "Confirmed sets",
+  "已确认 # / # 组": "# / # sets confirmed",
+  "# 组 · # 次 · 休息 # 秒": "# sets · # reps · Rest # s",
+  "林澈 · 已确认收到 #/#/# #:#:# · v# · 未见确认实绩": "Che Lin · Received #/#/# #:#:# · v# · No confirmed log",
+  "第 # / # 组 · # 次 · # kg": "Set # / # · # reps · # kg",
+  "实做次数": "Reps completed",
+  "实做重量 kg（选填）": "Weight used (kg, optional)",
+  "用处方填空项": "Fill blanks from plan",
+  "执行情况": "Session status",
+  "中途停止": "Stopped early",
+  "主要原因": "Main reason",
+  "场地、器材或时间受限": "Venue, equipment or time",
+  "已记录的实绩保留。请写明停下来的原因。": "Your log will be kept. Explain why you stopped.",
+  "整课 RPE（#–#，未知留空）": "Session RPE (#–#, blank if unknown)",
+  "实际分钟（选填）": "Actual minutes (optional)",
+  "训练反馈（选填）": "Feedback (optional)",
+  "场地关闭，确认只做第一组。": "Facility closed. Only the first set was completed.",
+  "保存课后反馈": "Save feedback",
+  "#-#-# 星期五，# 节课，有部分完成记录": "Fri #-#-#, # sessions, partially completed",
+  "部分": "Partial",
+  "／ # 人次": "/ # assignments",
+  "待核实 # 人次": "# unverified",
+  "时间待定": "Time TBD",
+  "林澈 · 控制上肢发力和杠铃轨迹": "Che Lin · Control the bar path",
+  "已排课": "Scheduled",
+  "晨报 待核 · 最近回执 #/#": "Check-in pending · Last log #/#",
+  "反馈提及场地、器材或时间限制。按当前可用条件调整时段或动作，保留本课目标。": "Venue, equipment or time constraints reported. Adapt the timing or exercise while keeping the goal.",
+  "最近训练或引用的原课部分完成。核对未完成的原因和实际剂量，暂不补量。": "Recent session partially completed. Check actual dose and cause before considering any changes.",
+  "按已确认的组数统计，各人完成情况请查看课程。": "Confirmed sets only. Open the session for individual results.",
+  "待练 / 待核 · 只有分配": "Assigned only · Pending",
+  "— · 未知": "— · Unknown",
+  "运动员": "Athlete",
+  "今天 · #-#": "Today · #-#",
+  "上肢力量 · 卧推动作控制 · 林澈 · 时间未定": "Upper body · Bench press · Che Lin · Time TBD",
+  "已确认训练组数显示方式": "Confirmed sets view",
+  "图表": "Chart",
+  "明细": "Details",
+  "#-#-# · # 组 · # 条课程记录": "#-#-# · # sets · # session logs",
+  "平均课后 RPE显示方式": "Session RPE view",
+  "#-#-# · # RPE · # 条课程记录": "#-#-# · RPE # · # session logs",
+  "训练回执明细": "Session logs",
+  "回执明细": "Log details",
+  "关闭": "Close",
+  "筛选回执状态": "Filter by status",
+  "林澈 · 上肢力量 · 卧推动作控制": "Che Lin · Upper body · Bench press",
+  "部分完成 · v#": "Partial · v#",
+  "返回今日工作": "Back to Today",
+  "核对发布结果": "Check release",
+  "· RPE # · # 分钟 中途停止 · 场地、器材或时间受限 场地关闭，确认只做第一组。": "· RPE # · # min · Stopped early · Venue, equipment or time. Facility closed. Only the first set was completed.",
+  "复盘回执与下一课": "Review log & next session",
+  "组号": "Set",
+  "处方目标": "Target",
+  "本组实绩": "Actual",
+  "重量": "Load",
+  "本组 RPE": "Set RPE",
+  "组前间歇": "Prior rest",
+  "来源": "Source",
+  "# 次 · # kg": "# reps · # kg",
+  "# 次": "# reps",
+  "首组无前置间歇": "No prior rest",
+  "运动员自报": "Athlete log",
+  "正在打开饮食记录…": "Opening meal log…",
+  "林澈 · 饮食": "Che Lin · Nutrition",
+  "日期": "Date",
+  "本周饮食日期": "Week of meals",
+  "#-#-# 周一，无记录": "Mon #-#-#, no log",
+  "周一 #-#": "Mon #-#",
+  "无记录": "No log",
+  "#-#-# 周二，无记录": "Tue #-#-#, no log",
+  "周二 #-#": "Tue #-#",
+
+  "#-#-# 周三，无记录": "Wed #-#-#, no log",
+  "周三 #-#": "Wed #-#",
+  "#-#-# 周四，无记录": "Thu #-#-#, no log",
+  "周四 #-#": "Thu #-#",
+  "#-#-# 周五，无记录": "Fri #-#-#, no log",
+  "周五 #-#": "Fri #-#",
+  "#-#-# 周六，无记录": "Sat #-#-#, no log",
+  "周六 #-#": "Sat #-#",
+  "#-#-# 周日，无记录": "Sun #-#-#, no log",
+  "周日 #-#": "Sun #-#",
+  "核算实际训练净消耗与全天消耗": "Net training energy & daily expenditure",
+  "展开后核对当天的已记录训练。": "Expand to verify the day's training.",
+  "#-#-# · 未查到已发课": "#-#-# · No released sessions",
+  "暂无当天餐次或课程。缺少记录时，运动状态与摄入量均待核。": "No meals or sessions found. Activity and intake are unknown.",
+  "当日营养": "Daily nutrition",
+  "无已保存餐单 · 无已保存实记 · 无实记": "No saved plan · No saved log · Intake unknown",
+  "项目 / 计划 / 已填实记": "Nutrient / Plan / Logged",
+  "能量": "Energy",
+  "蛋白质": "Protein",
+  "碳水": "Carbs",
+  "脂肪": "Fat",
+  "近 # 天缺少可核对的本人公斤体重，暂不计算 g/kg。": "No verified weight in the past # days. Values in g/kg unavailable.",
+  "查看代谢依据": "Energy references",
+  "缺少可用的近期体重、同日体脂率或身高，暂无法估算静息消耗": "Recent weight, same-day body fat or height missing. Resting expenditure unavailable.",
+  "年龄 · # 岁": "Age · # years",
+  "BMR 为基础代谢，RMR / REE 为静息消耗。预测值不能叠加或直接当作摄入目标。年龄区间只反映出生年份的不确定性。特殊训练负荷和健康风险由运动营养专业人员复核。": "BMR is basal expenditure. RMR and REE refer to resting expenditure. Keep the estimates separate from each other and from intake targets. Age is approximate if only birth year is known. Ask a sports dietitian to review unusual loads or health risks.",
+  "编辑计划": "Edit plan",
+  "林澈 · #-#-# · 计划": "Che Lin · #-#-# · Plan",
+  "收起编辑": "Collapse editor",
+  "取消编辑": "Cancel edit",
+  "早餐": "Breakfast",
+  "午餐": "Lunch",
+  "晚餐": "Dinner",
+  "加餐": "Snack",
+  "当天计划目标（选填）": "Daily targets (optional)",
+  "能量 kcal": "Energy (kcal)",
+  "蛋白质 g": "Protein (g)",
+  "碳水 g": "Carbs (g)",
+  "脂肪 g": "Fat (g)",
+  "计划餐次时间、补水及训练衔接": "Meal timing, hydration & training",
+  "早餐时间": "Breakfast time",
+  "午餐时间": "Lunch time",
+  "晚餐时间": "Dinner time",
+  "加餐时间": "Snack time",
+  "场地、食堂、预算、偏好与储存条件": "Venue, cafeteria, budget, preferences & storage",
+  "训练前、中、后餐食与耐受安排": "Food tolerance before, during and after training",
+  "补水、电解质与环境条件": "Fluids, electrolytes & conditions",
+  "食物及分量": "Food & portions",
+  "按实际可食部称重，区分生、熟、干。复合菜按本人份量逐项填写配料、油和调味品，用相同菜名合计。没有依据的部分保留待核。": "Weigh the edible portion. Specify raw, cooked or dry. Use the same recipe name for ingredients, oils and seasoning in your serving. Leave uncertain items unverified.",
+  "添加食物": "Add food",
+  "确认保存计划": "Save meal plan",
+  "编辑实记": "Edit log",
+  "林澈 · #-#-# · 实际": "Che Lin · #-#-# · Actual",
+  "实际饮食与备注": "Food log & notes",
+  "已填写数值的范围": "Logged coverage",
+  "未标记": "Unspecified",
+  "实际餐次时间、饮水与耐受": "Meal times, water & tolerance",
+  "已记录饮水量（mL）": "Water logged (mL)",
+  "用餐后反应与耐受": "Food tolerance",
+  "采用已核对食物小计（自动重算，需另选覆盖范围）": "Use verified food totals. Choose coverage separately.",
+  "从照片核对食物和份量": "Check food and portions from a photo",
+  "选择食物照片": "Choose photo",
+  "识别照片候选": "Identify foods",
+  "拍清食物。包装可拍出品名和规格。无可核对份量时请自行填写。": "Take a clear photo including the label and size. Enter the portion if it cannot be verified.",
+  "确认保存实际": "Save intake",
+  "#-#-# · 计划与实记": "#-#-# · Plan vs. log",
+  "编辑当天计划": "Edit daily plan",
+  "编辑当天实记": "Edit daily log",
+  "无实记": "No log",
+  "项目": "Item",
+  "实记": "Logged",
+  "差值（实记−计划）": "Logged − plan",
+  "本周饮食": "This week",
+  "实记 / 截至今日": "Logged through today",
+  "# / # 天": "# / # days",
+  "日均能量": "Avg. energy",
+  "日均蛋白质": "Avg. protein",
+  "日均碳水": "Avg. carbs",
+  "日均脂肪": "Avg. fat",
+  "本周饮食图表": "Weekly nutrition charts",
+  "已标记全天能量": "Complete-day energy",
+  "单位 kcal": "Unit · kcal",
+  "移除图表 已标记全天能量": "Remove energy chart",
+  "已标记全天能量显示方式": "Energy view",
+  "#-#-# · 未记录 · 计划 未记录 · 无实记": "#-#-# · No data · No plan · No log",
+  "已标记全天蛋白质": "Complete-day protein",
+  "单位 g": "Unit · g",
+  "移除图表 已标记全天蛋白质": "Remove protein chart",
+  "已标记全天蛋白质显示方式": "Protein view",
+  "白米饭": "White rice",
+  "晚餐按原餐单": "Keep dinner as planned",
+  "训练中心食堂": "Training center cafeteria",
+  "查找食材": "Find food",
+  "如白米饭、燕麦、油或食物编号": "Rice, oats, oil or food ID",
+  "选择或替换食物": "Choose or replace food",
+  "白米饭（长粒，未强化，无盐） · 熟 ##": "White rice, long-grain, unenriched, unsalted · Cooked ##",
+  "Rice, white, long-grain, regular, unenriched, cooked without salt · 熟重 · 每 # g 可食部 # kcal": "Long-grain white rice, unenriched, unsalted · Cooked · # g edible portion · # kcal",
+  "配方菜名": "Recipe name",
+  "可选 · 同一餐内合计": "Optional · Group within a meal",
+  "餐次": "Meal",
+  "食物名称": "Food",
+  "白米饭（长粒，未强化，无盐）": "Long-grain white rice, unsalted",
+  "分量": "Portion",
+  "分量单位": "Unit",
+  "移除食物": "Remove food",
+  "早餐 · #/# 项 · 能量 # kcal · 蛋白质 # g · 碳水 # g · 脂肪 # g": "Breakfast · #/# items · # kcal · Protein # g · Carbs # g · Fat # g",
+  "所列食物小计 · #/# 项 · 能量 # kcal · 蛋白质 # g · 碳水 # g · 脂肪 # g": "Food subtotal · #/# items · # kcal · Protein # g · Carbs # g · Fat # g",
+  "有数据的食材小计（覆盖项数） · 膳食纤维 # g（#/#） · 钙 # mg（#/#） · 铁 # mg（#/#） · 钠 # mg（#/#） · 维生素 D # µg（#/#）": "Available nutrients · Fiber # g (#/#) · Calcium # mg (#/#) · Iron # mg (#/#) · Sodium # mg (#/#) · Vitamin D # µg (#/#)",
+  "有未保存的输入。": "Unsaved changes.",
+  "#-#-# 周五，有计划": "Fri #-#-#, plan available",
+  "有计划": "Planned",
+  "换餐复核": "Meal requests",
+  "餐单 v#": "Meal plan v#",
+  "暂无待确认的申请。": "No pending requests.",
+  "刷新申请": "Refresh requests",
+  "早餐 · 白米饭": "Breakfast · White rice",
+  "未记录": "Not logged",
+  "晚餐 · 晚餐按原餐单": "Dinner · Keep as planned",
+  "未记录 · 计划时间待核": "Not logged · Time pending",
+  "餐单 v# · 无已保存实记 · 无实记": "Meal plan v# · Intake not logged",
+  "已保存并回读 · 版本 #": "Saved and verified · Version #",
+  "食物分量": "Food portions",
+  "早餐 · 白米饭（长粒，未强化，无盐） # g（熟重 · FDC # · usda-sr-legacy/#-#）": "Breakfast · Long-grain white rice # g (cooked · FDC # · USDA SR Legacy #-#)",
+  "早餐食物估算": "Breakfast estimate",
+  "#/# 项 · 能量 # kcal · 蛋白质 # g · 碳水 # g · 脂肪 # g": "#/# items · # kcal · Protein # g · Carbs # g · Fat # g",
+  "所列食物小计": "Food subtotal",
+  "纤维及微量营养素小计（覆盖项数）": "Fiber & micronutrients by coverage",
+  "膳食纤维 # g（#/#） · 钙 # mg（#/#） · 铁 # mg（#/#） · 钠 # mg（#/#） · 维生素 D # µg（#/#）": "Fiber # g (#/#) · Calcium # mg (#/#) · Iron # mg (#/#) · Sodium # mg (#/#) · Vitamin D # µg (#/#)",
+  "用餐条件": "Meal setting",
+  "#-#-# · 未记录 · 计划 #,# kcal · 无实记": "#-#-# · Not logged · Plan #,# kcal · No log",
+  "申请换餐": "Request a swap",
+  "正在核对换餐记录…": "Checking requests…",
+  "申请餐次": "Meal to change",
+  "原安排 · 白米饭 · 白米饭（长粒，未强化，无盐） # g（熟重 · FDC #）": "Current · White rice, long-grain # g (cooked · FDC #)",
+  "希望替换为": "Requested replacement",
+  "白米饭 · 食堂小份": "White rice · Small serving",
+  "换餐原因": "Reason for swap",
+  "餐盒份量有变化，申请按熟重核对": "Serving size changed. Please check the cooked weight.",
+  "填写整餐及可核对的份量。教练确认后才会更新餐单，申请不会改动实摄。": "List the full meal and known portions. The coach must approve changes. Your food log stays separate.",
+  "提交换餐申请": "Send request",
+  "正在提交并核对版本…": "Checking version…",
+  "申请换餐 · # 项待复核": "Meal swaps · # pending",
+  "教练确认前按原计划执行。如有过敏、身体不适，暂停相关安排并联系教练。": "Keep the current plan until approved. For allergies or discomfort, stop and contact your coach.",
+  "早餐 · 待教练复核": "Breakfast · Awaiting coach review",
+  "原餐": "Original",
+  "白米饭（长粒，未强化，无盐） # g（熟重 · FDC #）": "Long-grain white rice # g (cooked · FDC #)",
+  "本餐 · #/# 项 · 能量 # kcal · 蛋白质 # g · 碳水 # g · 脂肪 # g": "Meal · #/# items · # kcal · Protein # g · Carbs # g · Fat # g",
+  "当天只有本餐有份量，其他餐食待核。": "Portions are available for this meal only. Check the others.",
+  "申请替换为": "Requested",
+  "申请原因 · 餐盒份量有变化，申请按熟重核对": "Reason · Serving size changed. Please check the cooked weight.",
+  "原安排 · 晚餐按原餐单": "Current · Keep dinner as planned",
+  "只记录本次米饭，其他餐次待补": "Rice logged only. Other meals pending.",
+  "部分餐次": "Some meals",
+  "正在保存并回读…": "Saving and verifying…",
+  "换餐复核 · # 项待复核": "Review swaps · # pending",
+  "以下餐次等待复核。批准前核对原料与过敏限制。": "Check ingredients and allergies before approval.",
+  "请核对生熟份量、宜忌和当日训练。只替换这一餐及其食材，不改目标和实记。涉及未成年人特殊饮食或健康风险请先由专业人员复核。": "Check raw or cooked weight, dietary needs and training. Only this meal changes. Targets and logs stay intact. Refer health risks or special diets for minors to a qualified professional.",
+  "处理意见": "Coach response",
+  "已核对熟重，其他餐次沿用原计划": "Cooked weight verified. Other meals unchanged.",
+  "确认换餐": "Approve swap",
+  "保留原餐": "Keep original",
+  "#-#-# 周五，计划和实记": "Fri #-#-#, plan and log",
+  "计划和实记": "Plan and log",
+  "实记 #:#": "Logged #:#",
+  "餐单 v# · 实记 v# · 有部分实记": "Meal plan v# · Intake v# · Partial log",
+  "实记合计为已确认食材估算。": "Intake is estimated from confirmed foods.",
+  "有部分实记": "Partial log",
+  "补水": "Hydration",
+  "#-#-# · 未记录 · 计划 #,# kcal · 有部分实记": "#-#-# · No total · Plan #,# kcal · Partial log",
+  "#-#-# · 未记录 · 计划 未记录 · 有部分实记": "#-#-# · No total · No plan · Partial log",
+  "换餐复核 · # 条记录": "Meal swaps · # records",
+  "已核对处理记录。": "Review history checked.",
+  "早餐 · 教练已同意": "Breakfast · Approved by coach",
+  "教练意见 · 已核对熟重，其他餐次沿用原计划": "Coach · Cooked weight verified. Other meals unchanged.",
+  "早餐 · 白米饭 · 食堂小份": "Breakfast · White rice · Small serving",
+  "已同步 · 版本 #": "Synced · Version #",
+  "正在核对本周饮食记录…": "Checking this week's meals…",
+  "申请换餐 · # 条记录": "Swap requests · # records",
+  "原安排 · 白米饭 · 食堂小份 · 白米饭（长粒，未强化，无盐） # g（熟重 · FDC #）": "Current · White rice · Small serving · Long-grain rice # g (cooked · FDC #)",
+  "林澈 · 模拟档案限无痛坐卧位上肢与轻核心，出现疼痛停止并记录。": "Che Lin · Pain-free seated or lying upper-body and light core work only. Stop and log any pain.",
+  "已结束": "Ended",
+  "【模拟】# 米弯直衔接": "# m bend to straight",
+  "苏禾 · 保持分段质量，对照同距离计时及个人恢复。": "He Su · Check split quality against same-distance times and recovery.",
+  "季川 · 同名课 #/# · 保持分段质量，对照同距离计时及个人恢复。": "Chuan Ji · Session #/# · Compare valid splits and recovery.",
+  "【模拟】# 米重复跑": "# m repeats",
+  "陆遥 · 同名课 #/# · 保持分段质量，对照同距离计时及个人恢复。": "Yao Lu · Session #/# · Compare valid splits and recovery.",
+  "查看全部 # 节": "All # sessions",
+  "晨报或课后反馈提示疼痛或身体不适": "Pain or discomfort reported",
+  "晨报 #/# · 最近回执 #/#": "Check-in #/# · Last log #/#",
+
+  "晨报或课后反馈提示疼痛或身体不适。先复核现状和训练限制，暂停诱发不适的动作及高强度安排。": "Pain or discomfort reported. Review current restrictions. Pause aggravating movements and high-intensity work.",
+  "晨报或课后反馈提示明显疲劳或酸痛。关键课前复核恢复与热身表现，未恢复时推迟高强度段，暂不补量。": "Fatigue or soreness reported. Check recovery and warm-up quality. Postpone high intensity if needed and avoid extra volume.",
+  "晨报或课后反馈提示明显疲劳或酸痛": "Fatigue or soreness reported",
+  "【模拟】背蹲与力量维持 · 唐宁 · #:# · 同名课 #/#": "Back squat & maintenance · Ning Tang · #:# · Session #/#",
+  "【模拟】背蹲与力量维持 · 顾原 · #:# · 同名课 #/#": "Back squat & maintenance · Yuan Gu · #:# · Session #/#",
+  "【模拟】上肢与核心（禁跑） · 林澈 · #:#": "Upper body & core · No running · Che Lin · #:#",
+  "【模拟】# 米弯直衔接 · 苏禾 · #:#": "# m bend to straight · He Su · #:#",
+  "【模拟】# 米重复跑 · 陆遥 · #:# · 同名课 #/#": "# m repeats · Yao Lu · #:# · Session #/#",
+  "【模拟】# 米重复跑 · 唐宁 · #:# · 同名课 #/#": "# m repeats · Ning Tang · #:# · Session #/#",
+  "【模拟】专项重复跑 · 季川 · #:# · 同名课 #/#": "Race-specific repeats · Chuan Ji · #:# · Session #/#",
+  "【模拟】专项重复跑 · 顾原 · #:# · 同名课 #/#": "Race-specific repeats · Yuan Gu · #:# · Session #/#",
+  "【模拟】# 米起跑与加速 · 顾原 · #:#": "# m starts & acceleration · Yuan Gu · #:#",
+  "待练": "Upcoming",
+  "睡眠 # 小时": "Sleep # h",
+  "睡眠质量 · 好": "Sleep quality · Good",
+  "酸痛程度 · 明显": "Soreness · High",
+  "疲劳程度 · 低": "Fatigue · Low",
+  "#-#-# · #:# · 课程 v# · 修订 #": "#-#-# · #:# · Session v# · Rev #",
+  "模拟档案限无痛坐卧位上肢与轻核心，出现疼痛停止并记录。 · # 分钟 · 目标 RPE #": "Pain-free upper body in seated or lying positions and light core only. Stop and log pain. · # min · RPE #",
+  "动态关节准备": "Dynamic mobility",
+  "# 组 · # 次 · 工作 # 秒 · 连续执行 · 处方 v#": "# sets · # reps · Work # s · Continuous · Plan v#",
+  "全课共 # 项，进入课程按顺序执行。": "# movements. Open the session to follow the sequence.",
+  "查看实绩": "View log",
+  "#-#-# 星期一，# 节课，全部已完成": "Mon #-#-#, # sessions, complete",
+  "#-#-# 星期三，# 节课，全部已完成": "Wed #-#-#, # sessions, complete",
+  "#-#-# 星期五，# 节课，全部已完成": "Fri #-#-#, # sessions, complete",
+  "后续安排": "Coming up",
+  "已安排": "Scheduled",
+  "逐风田径队（本地模拟） · 按业务快照生成。导出文件不会自动发送。": "Tailwind TC · Demo · Based on a saved snapshot. Exports are not sent automatically.",
+  "团队负荷报告": "Team load",
+  "生成与历史 ›": "Create & review ›",
+  "训练实绩报告": "Session report",
+  "个人成绩单": "Athlete scorecard",
+  "选择运动员 ›": "Choose athlete ›",
+  "个人成绩单历史": "Scorecard history",
+  "关闭个人成绩单历史": "Close scorecards",
+  "统计截止日（近 # 天）": "End date (last # days)",
+  "刷新": "Refresh",
+  "生成初版": "Create report",
+  "正在读取报告版本…": "Loading versions…",
+  "这个截止日还没有已保存的报告。": "No report for this date.",
+  "按当前数据复算": "Recalculate from current data",
+  "查看版本": "View version",
+  "第 # 版（最新） · #年#月#日 #:#": "v# (latest) · #-#-# #:#",
+  "第 # 版": "v#",
+  "可供复核 · #-#-# 至 #-#-# · #年#月#日 #:#": "Ready for review · #-#-# to #-#-# · #-#-# #:#",
+  "有效成绩 #／# 条 · 冲突待核 # 条": "#/# valid · # conflicts",
+  "各项目、各规程最近一次成绩": "Latest test by event and protocol",
+  "#-#-# · 半蹲 #RM · # kg": "#-#-# · Half squat #RM · # kg",
+  "半蹲；同一场地器械，渐进热身，记录一次按约定动作标准独立完成的最大重量 · 测试员录入 · #-#-# 前次成绩 # kg，差值 +# kg": "Half squat · Same setup, progressive warm-up, unassisted maximum meeting the standard · Tester log · #-#-# previous # kg, +# kg",
+  "#-#-# · # 米计时跑 · # s": "#-#-# · # m time trial · # s",
+  "同一室外合成跑道，站立起跑，固定起止线，光电计时 · 测试员录入 · #-#-# 前次成绩 # s，差值 -# s": "Outdoor synthetic track, standing start, fixed lines, timing gates · Tester log · #-#-# previous # s, −# s",
+  "#-#-# · 悬垂高翻 #RM · # kg": "#-#-# · Hang power clean #RM · # kg",
+  "悬垂高翻；同一场地器械，渐进热身，记录一次按约定动作标准独立完成的最大重量 · 测试员录入 · #-#-# 前次成绩 # kg，差值 +# kg": "Hang power clean · Same setup, progressive warm-up, unassisted maximum meeting the standard · Tester log · #-#-# previous # kg, +# kg",
+  "同一室外合成跑道直道，站立起跑，固定起止线，光电计时 · 测试员录入 · #-#-# 前次成绩 # s，差值 -# s": "Outdoor synthetic straight, standing start, fixed lines, timing gates · Tester log · #-#-# previous # s, −# s",
+  "#-#-# · 反向纵跳（CMJ） · # cm": "#-#-# · Countermovement jump · # cm",
+  "同一跳垫，双手叉腰，三次取最高，次间 # 秒 · 测试员录入 · #-#-# 前次成绩 # cm，差值 +# cm": "Same mat, hands on hips, best of three, # s rest · Tester log · #-#-# previous # cm, +# cm",
+  "#-#-# · 杠铃背蹲 #RM · # kg": "#-#-# · Back squat #RM · # kg",
+  "杠铃背蹲；同一场地器械，渐进热身，记录一次按约定动作标准独立完成的最大重量 · 测试员录入 · #-#-# 前次成绩 # kg，差值 +# kg": "Back squat · Same setup, progressive warm-up, unassisted maximum meeting the standard · Tester log · #-#-# previous # kg, +# kg",
+  "#-#-# · 杠铃卧推 #RM · # kg": "#-#-# · Bench press #RM · # kg",
+  "杠铃卧推；同一场地器械，渐进热身，记录一次按约定动作标准独立完成的最大重量 · 测试员录入 · #-#-# 前次成绩 # kg，差值 +# kg": "Bench press · Same setup, progressive warm-up, unassisted maximum meeting the standard · Tester log · #-#-# previous # kg, +# kg",
+  "训练时长与覆盖": "Duration & coverage",
+  "计划人次时长": "Planned athlete time",
+  "# 分钟 · #/# 人次": "# min · #/# assignments",
+  "实记人次时长": "Logged athlete time",
+  "跑段执行与测量覆盖": "Runs & timing coverage",
+  "个人处方": "Individual plan",
+  "# 趟 · #,# 米 · 有本人处方 #/# 项": "# runs · #,# m · #/# individual plans",
+  "# 趟 · 有回传 #/# 项 · 关联处方 # 趟": "# runs · #/# logged · # prescribed runs linked",
+  "有效计时": "Timed",
+  "#/# 趟 · 目标内 #/# 趟可比计时": "#/# runs · On target #/# comparable times",
+  "实记距离": "Recorded distance",
+  "#,# 米 · 覆盖 #/# 趟": "#,# m · #/# runs covered",
+  "跑段恢复": "Rest between runs",
+  "计划 #,# 秒 · 实记 #,# 秒 · 记录覆盖 #/# 次": "Planned #,# s · Logged #,# s · #/# recorded",
+  "统计口径": "Method",
+  "只汇总带跑段处方的逐趟记录。无记录保留待核，缺计时不扣趟数，缺距离不以计划补齐。": "Only runs linked to a prescription count. Missing logs stay unverified. Untimed runs still count. Planned distance never fills a missing result.",
+  "版本依据": "Version details",
+  "生成依据": "Inputs",
+  "统计版本": "Calculation version",
+  "报告模板": "Template",
+  "证据快照": "Evidence snapshot",
+  "下载 PDF": "Download PDF",
+  "下载 Word": "Download Word",
+  "下载长图": "Download image",
+  "开放学员版": "Grant athlete access",
+  "撤回学员版": "Revoke athlete access",
+  "开放家长版": "Grant guardian access",
+  "撤回家长版": "Revoke guardian access",
+  "已开放学员版 · # 个账号 · 第 # 版": "Athlete access enabled · # account(s) · v#",
+  "账号操作": "Account actions",
+  "我的档案与成绩": "Profile & results",
+  "授权成绩单": "Shared reports",
+  "添加到主屏幕或桌面": "Add to home screen or desktop",
+  "新手引导 · 跟着做": "Guided tour",
+  "知识自测": "Quiz",
+  "账号设置": "Account settings",
+  "刷新数据": "Refresh data",
+  "退出登录": "Sign out",
+  "学员版 · 我的各项成绩": "Athlete edition · My results",
+  "#-#-# · 半蹲 #RM": "#-#-# · Half squat #RM",
+  "#-#-# · # 米计时跑": "#-#-# · # m time trial",
+  "#-#-# · 悬垂高翻 #RM": "#-#-# · Hang power clean #RM",
+  "#-#-# · 反向纵跳（CMJ）": "#-#-# · Countermovement jump",
+  "#-#-# · 杠铃背蹲 #RM": "#-#-# · Back squat #RM",
+  "#-#-# · 杠铃卧推 #RM": "#-#-# · Bench press #RM",
+  "已撤回学员版 · # 个账号 · 第 # 版": "Athlete access revoked · # account(s) · v#",
+  "这份报告已撤回。": "Access to this report has been revoked.",
+  "# 天后": "In # days",
+  "冬训测验 · 测试赛": "Winter test · Trial",
+  "#-#-# · 基础准备 · 短跑组 · 跨年赛季 · v#": "#-#-# · General prep · Sprint squad · Winter season · v#",
+  "专项检验 · 专项检验赛": "Event check · Tune-up",
+  "赛季首站 · 主目标赛": "Season opener · A race",
+  "新建短周期": "New short cycle",
+  "＋ 新建赛季": "+ New season",
+  "筛选周期计划": "Filter plans",
+  "搜索": "Search",
+  "计划名、运动员、主赛日期": "Plan, athlete or race date",
+  "全部项目": "All events",
+  "训练分组": "Training group",
+  "全部分组": "All groups",
+  "赛季": "Season",
+  "全部赛季": "All seasons",
+  "计划类型": "Plan type",
+  "全部计划": "All plans",
+  "年度计划": "Annual plan",
+  "短期周期": "Short cycle",
+  "教练参考": "Coach reference",
+  "# / # 份计划": "# / # plans",
+  "按项目": "By event",
+  "计划分组方式": "Group plans",
+  "逐风田径队(本地模拟)的周期计划": "Tailwind TC · Season plans",
+  "短跑 #／# 米": "Sprints #/# m",
+  "# 份": "# plans",
+  "# 赛季": "# season",
+  "短跑组 · 跨年赛季": "Sprint squad · Winter season",
+  "#-#-# 至 #-#-#": "#-#-# to #-#-#",
+  "#米组、#米组、#米组": "# m, # m, # m",
+  "主赛": "A race",
+  "# 个阶段": "# phases",
+  "# 场比赛": "# races",
+  "当前日历周次": "Current week",
+  "第 # 周 · 基础准备": "Week # · General prep",
+  "稳定起跑与加速衔接，跟踪同一规程下的个人表现。": "Connect the start to acceleration. Track each athlete under the same test protocol.",
+  "计划目录": "All plans",
+  "草稿 · v#": "Draft · v#",
+  "编辑记录": "Change history",
+  "EP AI 复核": "EP AI review",
+  "保存草稿": "Save draft",
+  "年度总览": "Season overview",
+  "阶段时间轴": "Phase timeline",
+  "训练日历": "Calendar",
+  "负荷分析": "Training load",
+  "小组主线": "Group plan",
+  "查看参训对象": "View athletes",
+  "课程复核与分配": "Review & assign",
+  "阶段": "Phase",
+  "基础准备": "General prep",
+  "下一场比赛": "Next race",
+  "# · 冬训测验": "# · Winter test",
+  "比赛进度": "Race progress",
+  "# / # 场": "# / # races",
+  "未排课": "Unscheduled",
+  "日期冲突": "Conflicts",
+  "比赛日历": "Race calendar",
+  "# 天 · # 周": "# days · # weeks",
+  "＋ 比赛 / 固定日期": "+ Race / blocked date",
+  "# 月": "Month #",
+  "#-#-# 场地检修 · 场地关闭": "#-#-# Maintenance · Venue closed",
+  "#-#-# 冬训测验 · 测试赛": "#-#-# Winter test · Trial",
+  "#-#-# 专项检验 · 专项检验赛": "#-#-# Event check · Tune-up",
+  "#-#-# 赛季首站 · 主目标赛": "#-#-# Season opener · A race",
+  "#-#-# 个人邀请赛 · 专项检验赛": "#-#-# Invitational · Tune-up",
+  "#-#-# 分组检验 · 测试赛": "#-#-# Group test · Trial",
+  "#-#-# 年度主赛 · 主目标赛": "#-#-# Championship · A race",
+  "★ 主目标赛": "★ A race",
+  "◆ 专项检验": "◆ Tune-up",
+  "● 测试赛": "● Trial",
+  "▧ 不可用": "▧ Unavailable",
+  "赛季目标": "Season targets",
+  "赛季名称": "Season name",
+  "#米组": "# m group",
+  "开始": "Start",
+  "结束": "End",
+  "训练项目": "Discipline",
+  "主项 / 兼项": "Main / secondary events",
+  "# / # / # 米": "# / # / # m",
+  "当前能力": "Current level",
+  "按个人最近同规程测试核对": "Check the latest comparable test",
+  "成绩 · 测试日期": "Result · Test date",
+  "目标成绩": "Target result",
+  "主赛保持专项动作质量": "Maintain event technique in the A race",
+  "本赛季目标": "Season goal",
+  "训练目标": "Training goal",
+  "个人目标 · #": "Individual goals · #",
+  "按比赛倒排": "Plan from races",
+  "比赛与固定日期": "Races & blocked dates",
+  "场地检修": "Track maintenance",
+  "场地关闭": "Venue closed",
+  "冬训测验": "Winter test",
+  "测试赛 · # / # / # 米 · 分组计时": "Trial · # / # / # m · Timed heats",
+  "专项检验": "Event check",
+  "专项检验赛 · # / # / # 米 · 分组计时": "Tune-up · # / # / # m · Timed heats",
+  "赛季首站": "Season opener",
+  "主目标赛 · # / # / # 米 · 分组计时": "A race · # / # / # m · Timed heats",
+  "个人邀请赛": "Invitational",
+  "专项检验赛 · # 米 · 分组计时 · 顾原": "Tune-up · # m · Timed heats · Yuan Gu",
+
+  "分组检验": "Group test",
+  "测试赛 · # 米 · 分组计时 · 苏禾": "Trial · # m · Timed heats · He Su",
+  "年度主赛": "Championship",
+  "阶段与训练量": "Phases & volume",
+  "排课分钟": "Scheduled time",
+  "负荷指标": "Load metric",
+  "基础准备 · W#–W#": "General prep · W#–W#",
+  "能力发展 · W#–W#": "Development · W#–W#",
+  "专项备赛": "Specific prep",
+  "专项备赛 · W#–W#": "Specific prep · W#–W#",
+  "冬训测验 · W#–W#": "Winter test · W#–W#",
+  "赛间恢复与复核 · W#–W#": "Recovery & review · W#–W#",
+  "赛间专项再建": "Rebuild",
+  "赛间专项再建 · W#–W#": "Rebuild · W#–W#",
+  "检验赛前短回收 · W#–W#": "Mini taper · W#–W#",
+  "专项检验 · W#–W#": "Event check · W#–W#",
+  "主目标赛前减量 · W#–W#": "Main taper · W#–W#",
+  "赛季首站 · W#–W#": "Opener · W#–W#",
+  "年度主赛 · W#–W#": "Championship · W#–W#",
+  "主赛后恢复 · W#–W#": "Recovery · W#–W#",
+  "赛后过渡": "Transition",
+  "赛后过渡 · W#–W#": "Transition · W#–W#",
+  "基础再建": "Base rebuild",
+  "基础再建 · W#–W#": "Base rebuild · W#–W#",
+  "年度复盘 · W#–W#": "Season review · W#–W#",
+  "W# · #–# · # 分钟": "W# · #–# · # min",
+  "W# · #–# · 暂无可核数据": "W# · #–# · No verified data",
+  "排课分钟 # 分钟": "Scheduled · # min",
+  "有数据 # / # 周": "# / # weeks with data",
+  "时长回执 # / # 人次": "Time logs · # / # assignments",
+  "负重总量": "Total load",
+  "W# · #–# · 逐课范围合计 #–# kg": "W# · #–# · Combined range #–# kg",
+  "负重总量 #–# kg · 逐课范围合计": "Total load #–# kg · Session ranges combined",
+  "负重总量 # kg": "Total load # kg",
+  "#.# – #.# · # 周 · # 阶段": "#.# – #.# · # weeks · # phases",
+  "＋ 比赛 / 日期": "+ Event",
+  "向前查看": "Earlier",
+  "向后查看": "Later",
+  "全年": "Year",
+  "#周": "# wk",
+  "阶段和周次": "Phases & weeks",
+  "训练周": "Week",
+  "# · #天": "# · # d",
+  "赛程": "Events",
+  "场地检修 · 全体参训人": "Track maintenance · Everyone",
+  "冬训测验 · 全体参训人": "Winter test · Everyone",
+  "专项检验 · 全体参训人": "Event check · Everyone",
+  "赛季首站 · 全体参训人": "Opener · Everyone",
+  "个人邀请赛 · 顾原": "Invitational · Yuan Gu",
+  "分组检验 · 苏禾": "Group test · He Su",
+  "年度主赛 · 全体参训人": "Championship · Everyone",
+  "训练阶段": "Phase",
+  "移动边界或在阶段栏输入结束日": "Drag a boundary or enter an end date",
+  "基础准备结束边界": "General prep end",
+  "能力发展": "Development",
+  "能力发展结束边界": "Development end",
+  "专项备赛结束边界": "Specific prep end",
+  "冬训测验结束边界": "Winter test end",
+  "赛间恢复与复核": "Recovery & review",
+  "赛间恢复与复核结束边界": "Recovery end",
+  "赛间专项再建结束边界": "Rebuild end",
+  "检验赛前短回收": "Mini taper",
+  "检验赛前短回收结束边界": "Mini taper end",
+  "专项检验结束边界": "Event check end",
+  "主目标赛前减量": "Main taper",
+  "主目标赛前减量结束边界": "Main taper end",
+  "赛季首站结束边界": "Opener end",
+  "年度主赛结束边界": "Championship end",
+  "主赛后恢复": "Post-race recovery",
+  "主赛后恢复结束边界": "Recovery end",
+  "赛后过渡结束边界": "Transition end",
+  "基础再建结束边界": "Base rebuild end",
+  "年度复盘": "Season review",
+  "年度复盘结束边界": "Season review end",
+  "专项技术": "Technique",
+  "专项技术 · W# · 发展": "Technique · W# · Develop",
+  "专项技术 · W# · 重点": "Technique · W# · Priority",
+  "专项技术 · W# · 维持": "Technique · W# · Maintain",
+  "最大速度": "Top speed",
+  "最大速度 · W# · 维持": "Top speed · W# · Maintain",
+  "最大速度 · W# · 重点": "Top speed · W# · Priority",
+  "最大速度 · W# · 发展": "Top speed · W# · Develop",
+  "最大速度 · W# · 不安排": "Top speed · W# · None",
+  "最大力量": "Max strength",
+  "最大力量 · W# · 发展": "Max strength · W# · Develop",
+  "最大力量 · W# · 重点": "Max strength · W# · Priority",
+  "最大力量 · W# · 维持": "Max strength · W# · Maintain",
+  "最大力量 · W# · 不安排": "Max strength · W# · None",
+  "爆发力": "Power",
+  "爆发力 · W# · 维持": "Power · W# · Maintain",
+  "爆发力 · W# · 重点": "Power · W# · Priority",
+  "爆发力 · W# · 不安排": "Power · W# · None",
+  "专项耐力": "Speed endurance",
+  "专项耐力 · W# · 维持": "Speed endurance · W# · Maintain",
+  "专项耐力 · W# · 不安排": "Speed endurance · W# · None",
+  "专项耐力 · W# · 发展": "Speed endurance · W# · Develop",
+  "恢复 · W# · 发展": "Recovery · W# · Develop",
+  "恢复 · W# · 重点": "Recovery · W# · Priority",
+  "实际时长覆盖 # / # 人次": "Time coverage # / # assignments",
+  "实绩人·分钟": "Athlete-minutes",
+  "周目标": "Weekly focus",
+  "核对训练基础，建立动作质量与训练反馈记录。": "Check the training baseline. Log technique and feedback.",
+  "巩固主要动作和基础技术，关注动作一致性。": "Reinforce key movements and consistent technique.",
+  "在反馈允许时逐步扩展一般体能和基础力量训练。": "Build general fitness and foundational strength as feedback allows.",
+  "回顾完成质量与状态，按反馈调整后续安排。": "Review quality and readiness before adjusting upcoming sessions.",
+  "发展专项需要的力量与体能，保留充分恢复。": "Build event-specific strength and fitness with adequate recovery.",
+  "复盘专项训练反馈，确定赛前减量需要保留的内容。": "Identify key work to keep during the taper.",
+  "围绕比赛要求安排专项技术，记录动作完成质量。": "Practise event skills and monitor quality.",
+  "检查比赛流程和节奏，保留主要技术练习。": "Rehearse race routines and rhythm. Keep core drills.",
+  "比赛日 #-#-#。逐人记录比赛轮次、专项实绩与次日状态；检验结果用于下一阶段调整。": "Race day #-#-#. Log rounds, performance and next-day status. Review before the next phase.",
+  "核对比赛实绩和次日反应，恢复偏差时维持轻活动或低负荷技术。": "Check race results and next-day recovery. Keep work light if recovery lags.",
+  "根据前场复盘重建一个专项短板，将质量刺激与恢复安排错开。": "Address one event-specific weakness. Separate quality sessions and recovery.",
+  "以恢复和熟悉激活准备下一场检验赛，保留与主赛不同的减量节奏。": "Recover and rehearse familiar activation for the next tune-up. Keep the main taper distinct.",
+  "先减高强度重复、对抗轮次及辅助力量组，保留短而熟悉的专项刺激。": "Reduce hard reps, contested rounds and accessory sets first. Keep brief, familiar event work.",
+  "比赛日 #-#-#。逐人记录比赛轮次、专项实绩与次日状态；赛后复核主赛减量反应。": "Race day #-#-#. Log rounds, performance and next-day status. Review taper response.",
+  "先恢复日常活动和低负荷专项技术，按症状、动作及次日反应复训。": "Review symptoms, movement and next-day response before progressing from light drills.",
+  "先恢复训练规律和基础力量，再按状态恢复专项暴露。": "Rebuild consistency and basic strength. Resume event work as readiness allows.",
+  "依次恢复训练规律、力量和专项质量，先恢复上一阶段可耐受的训练内容。": "Rebuild routine, strength and event quality from previously tolerated work.",
+  "回读个人比赛、训练、伤停与恢复记录，确定下周期的首要问题。": "Review performance, training gaps and recovery. Identify the next priority.",
+  "#课": "# sessions",
+  "进入第 # 周周历": "Go to week #",
+  "维持": "Maintain",
+  "发展": "Develop",
+  "重点": "Priority",
+  "— 待核": "— Review",
+  "复制典型周": "Copy week",
+  "起始周": "First week",
+  "结束周": "Last week",
+  "训练重点": "Focus",
+  "预计分钟": "Minutes",
+  "应用周目标": "Apply goals",
+  "进入 W# 训练日历 →": "Open W# calendar →",
+  "训练负荷": "Training load",
+  "返回周期计划": "Back to season",
+  "正在打开训练计划…": "Opening calendar…",
+  "# 周 · # 天 · # 节课程 · # 节周期草稿": "# wk · # days · # sessions · # season drafts",
+  "收窄空日": "Fold empty days",
+  "保留七天与加课入口，为有课的日期留出更多空间": "Show seven days with more space for scheduled work",
+  "课程合计": "Session totals",
+  "# 分钟": "# min",
+  "负重 # 组": "# loaded sets",
+  "负重量 #–# kg": "Load #–# kg",
+  "规定恢复 # 秒": "Rest # s",
+  "个人有差异 · 逐课范围 · 强度待核 # 项": "Individual ranges · # intensity checks",
+  "核对明细": "View details",
+  "#-# 三站 · 两轮技术与力量": "#-# Three stations · Two rounds",
+  "预估 # 分钟 · 工作 # 秒 · 间歇 # 秒 · 转换 # 秒 · 准备 # 秒 · 等待 # 秒 · 负重量 #–# kg · 个人剂量不同，请切换到个人查看": "Est. # min · Work # s · Rest # s · Change # s · Prep # s · Wait # s · #–# kg · Select an athlete for individual dose",
+  "预算内": "Within budget",
+  "每课按公共处方计一次，未按人数累加。切到个人周历可核对个人剂量。计划课时和动作时间分列。仅合计有结构化剂量的项目，负重组只计已知正重量。混合课取自逐轮清单。范围按各课最低值和最高值分别相加，不能代表同一人的周量。": "Each shared session counts once. Switch to an athlete to check individual doses. Scheduled minutes and movement time are separate. Totals include structured work and known positive loads. Ranges sum session minima and maxima, not an individual's weekly load.",
+  "周期训练目标": "Cycle goal",
+  "基础准备 · 第 # 周 · 核对训练基础，建立动作质量与训练反馈记录。": "General prep · Week # · Establish a baseline and log technique and feedback.",
+  "短跑组 · 跨年赛季 · v#": "Sprint squad · Winter season · v#",
+  "顾原、苏禾、季川 · 共用课程": "Yuan Gu, He Su, Chuan Ji · Shared session",
+  "＋ #-# 加课": "+ #-# Session",
+  "送审 # 课 · # 人": "Review # sessions · # athletes",
+  "查看全周期": "Full season",
+  "上午": "AM",
+  "三站 · 两轮技术与力量": "Three stations · Two rounds",
+  "周期草稿": "Season draft",
+  "顾原等 # 人": "Yuan Gu and others · # total",
+  "顾原、苏禾、季川": "Yuan Gu, He Su, Chuan Ji",
+  "# 人有个人剂量": "# individual plans",
+  "# 个动作 · # 分钟": "# exercises · # min",
+  "# 轮 · # 组 · #–# 次 · #–# kg · 工作 # 秒 · 个人有差异": "# rounds · # sets · #–# reps · #–# kg · # s work · Individual loads",
+  "杠铃背蹲": "Back squat",
+  "# 轮 · # 组 · # 次 · # kg · 工作 # 秒": "# rounds · # sets · # reps · # kg · # s work",
+  "死虫式": "Dead bug",
+  "# 轮 · # 组 · # 次 · 工作 # 秒": "# rounds · # sets · # reps · # s work",
+  "个人剂量 · 调课": "Edit targets / date",
+  "调整 三站 · 两轮技术与力量 草稿": "Edit station draft",
+  "日历排程复核": "Review schedule",
+  "#-#-# — #-#-# · # 人": "#-#-# — #-#-# · # athletes",
+  "# 课 · # 分钟 · 负重 # 组 · 负重量 #–# kg · 规定恢复 # 秒": "# sessions · # min · # sets · #–# kg · # s rest",
+  "短跑组 · 跨年赛季 · v# · W#": "Sprint squad · Winter season · v# · W#",
+  "基础准备 · 核对训练基础，建立动作质量与训练反馈记录。": "General prep · Check baseline, technique and feedback.",
+  "本机核对": "Local review",
+  "EP AI 排优先级": "Prioritize with EP AI",
+  "个人追问": "Ask about an athlete",
+  "选择运动员": "Select athlete",
+  "继续提问": "Ask a follow-up",
+  "强度依据待核 · #": "Check intensity · #",
+  "#-# #:# · 三站 · 两轮技术与力量 · # 项": "#-# #:# · Three stations · Two rounds · # items",
+  "补充可比的实测基准、目标用时或负重依据，区分个人目标与当前能力。": "Add a comparable test, target time or load reference. Check goals separately from current ability.",
+  "个人剂量不同 · #": "Individual targets · #",
+  "#-# #:# · 三站 · 两轮技术与力量": "#-# #:# · Three stations · Two rounds",
+  "切换到个人，核实动作、组次、配重和恢复依据。": "Select an athlete to check movements, sets, load and recovery.",
+  "个人依据 · 截至 #-#-#": "Athlete data · As of #-#-#",
+  "苏禾 · 晨报 待核 · 回执 待核": "He Su · Check-in and log pending",
+  "季川 · 晨报 待核 · 回执 待核": "Chuan Ji · Check-in and log pending",
+  "顾原 · 晨报 待核 · 回执 待核": "Yuan Gu · Check-in and log pending",
+  "课程与版本 · #": "Sessions & versions · #",
+  "短跑组 · 跨年赛季 · v# · 顾原、苏禾、季川": "Sprint squad · Winter season · v# · Yuan Gu, He Su, Chuan Ji",
+  "计划 # 分钟 · 恢复 # 秒": "# min · Rest # s",
+  "个人剂量不同，请切换到个人查看": "Choose an athlete for individual targets",
+  "查看当天": "View day",
+  "取消": "Cancel",
+  "完成": "Done",
+  "已核对 # 节周期课程及个人处方。": "# sessions and individual plans verified.",
+  "个人有差异 · 逐课范围": "Individual ranges",
+  "已发布": "Released",
+  "苏禾等 # 人": "He Su and others · # total",
+  "苏禾、季川、顾原": "He Su, Chuan Ji, Yuan Gu",
+
+  "合成演练，核对组别、换站和动作质量。 · # 分钟 · 目标 RPE #": "Check rotation, groups and technique · # min · RPE #",
+  "下一项 · 杠铃卧推": "Next · Bench press",
+  "分站训练 · 第 # / # 轮 · A 站 · 第 # 组 · # 次 · 工作 # 秒 · 负重 # kg · 至下一项预计 # 秒 · 停止条件 · 出现不适或器材异常时中止，交给教练核实。 · 处方 v#": "Round # / # · Station A · Set # · # reps · # s work · # kg · # s to next exercise · Stop and tell the coach about discomfort or equipment faults. · Plan v#",
+  "个人执行顺序 · # / # 组已记录": "My sequence · # / # sets logged",
+  "# · 杠铃卧推 · 分站训练 · 第 # / # 轮 · A 站 · 第 # 组 · # 次 · 工作 # 秒 · 负重 # kg · 至下一项预计 # 秒 · 停止条件 · 出现不适或器材异常时中止，交给教练核实。 · 待确认": "# · Bench press · Round # / # · Station A · Set # · # reps · # s work · # kg · # s to next · Stop and report discomfort or equipment faults. · Pending",
+  "# · 杠铃背蹲 · 分站训练 · 第 # / # 轮 · B 站 · 第 # 组 · # 次 · 工作 # 秒 · 负重 # kg · 至下一项预计 # 秒 · 停止条件 · 出现不适或器材异常时中止，交给教练核实。 · 待确认": "# · Back squat · Round # / # · Station B · Set # · # reps · # s work · # kg · # s to next · Stop and report discomfort or equipment faults. · Pending",
+  "# · 死虫式 · 分站训练 · 第 # / # 轮 · C 站 · 第 # 组 · # 次 · 工作 # 秒 · 至下一项预计 # 秒 · 停止条件 · 出现不适或器材异常时中止，交给教练核实。 · 待确认": "# · Dead bug · Round # / # · Station C · Set # · # reps · # s work · # s to next · Stop and report discomfort or equipment faults. · Pending",
+  "# · 死虫式 · 分站训练 · 第 # / # 轮 · C 站 · 第 # 组 · # 次 · 工作 # 秒 · 停止条件 · 出现不适或器材异常时中止，交给教练核实。 · 待确认": "# · Dead bug · Round # / # · Station C · Set # · # reps · # s work · Stop and report discomfort or equipment faults. · Pending",
+  "本站与个人处方": "Station & targets",
+  "本站": "Station",
+  "核对处方": "Check plan",
+  "同步": "Sync",
+  "我的逐轮处方": "My rounds",
+  "分站训练 第#轮 #/# 组 · 分站训练 第#轮 #/# 组": "Round # · Set #/# · Round # · Set #/#",
+  "分站训练 · 第 # / # 轮 · A 站 · 第 # 组": "Round # / # · Station A · Set #",
+  "# 次 · # kg · 工作 # 秒": "# reps · # kg · Work # s",
+  "至下组预算 # 秒": "Next set in # s",
+  "停止条件 · 出现不适或器材异常时中止，交给教练核实。": "Stop and report discomfort or equipment faults to your coach.",
+  "分站训练 · 第 # / # 轮 · B 站 · 第 # 组": "Round # / # · Station B · Set #",
+  "分站训练 · 第 # / # 轮 · C 站 · 第 # 组": "Round # / # · Station C · Set #",
+  "# 次 · 工作 # 秒": "# reps · Work # s",
+  "合成演练，核对组别、换站和动作质量。": "Check groups, transitions and technique.",
+  "# 组 · 下一组 · 第 # 轮 · # 次 · # kg · 工作 # 秒": "# sets · Next · Round # · # reps · # kg · Work # s",
+  "# 组 · 下一组 · 第 # 轮 · # 次 · 工作 # 秒": "# sets · Next · Round # · # reps · Work # s",
+  "请先核对本人的动作、组数和间歇。确认收到不会标记完课。": "Check exercises, sets and rest. Receipt confirms delivery only.",
+  "待启动 · v#": "Ready · v#",
+  "现场带训与逐轮处方": "Live training & rounds",
+  "现场带训": "Live training",
+  "训练目的": "Purpose",
+  "季川 · 待本人确认 · v# · 未见确认实绩": "Chuan Ji · Pending · v# · No confirmed log",
+  "进行中 · 统一轮换 · 本机主控 · v#": "Live · Synced rotation · Controller · v#",
+  "分站训练": "Circuit",
+  "本站训练": "Work",
+  "用时": "Elapsed",
+  "提前结束本站": "End station early",
+  "记录异常": "Report issue",
+  "中断": "Stop",
+  "第 # / # 轮 · A 站 · 第 # 组": "Round # / # · Station A · Set #",
+  "顾原 · 杠铃卧推": "Yuan Gu · Bench press",
+  "# / # 人已确认": "# / # confirmed",
+  "转换": "Change",
+  "· 轮休": "· Round rest",
+  "· 等待": "· Wait",
+  "第 # / # 轮 · B 站 · 第 # 组": "Round # / # · Station B · Set #",
+  "苏禾 · 杠铃背蹲": "He Su · Back squat",
+  "第 # / # 轮 · C 站 · 第 # 组": "Round # / # · Station C · Set #",
+  "季川 · 死虫式": "Chuan Ji · Dead bug",
+  "进行中 · 统一轮换 · v#": "Live · Synced rotation · v#",
+  "进入本站第 # 组": "Start set #",
+  "已暂停 · 统一轮换 · 本机主控 · v#": "Paused · Synced rotation · Controller · v#",
+  "暂停 · #:#": "Paused · #:#",
+  "继续带训": "Resume",
+  "· 暂停 #:#": "· Paused #:#",
+  "已暂停 · 统一轮换 · v#": "Paused · Synced rotation · v#",
+  "待同步": "Sync pending",
+  "设备离线，重连后核对进度。": "Offline. Reconnect to check progress.",
+  "站间转换": "Change stations",
+  "延长 # 秒": "Add # s",
+  "现场记录 · # 段 · # 条备注": "Live log · # segments · # notes",
+  "#:#:# · 器材需要复位，确认清场后换站": "#:#:# · Reset equipment and check the area before rotating.",
+  "分站训练 · 第 # 组 · A 站 · 第 # 轮 · 本站训练": "Group # · Station A · Round # · Work",
+  "# 秒": "# s",
+  "分站训练 · 第 # 组 · B 站 · 第 # 轮 · 本站训练": "Group # · Station B · Round # · Work",
+  "分站训练 · 第 # 组 · C 站 · 第 # 轮 · 本站训练": "Group # · Station C · Round # · Work",
+  "返回原对话，可重新核对这一步。": "Return to the conversation to check this step again.",
+  "返回原对话，可重新核对这一步": "Return to the conversation to check this step again",
+  "读取新版本": "Load latest version",
+  "已核对课程及个人处方生效": "Session and individual targets verified",
+  "选择直道加速跑": "Select straight-line acceleration",
+  "确认更正晨报": "Confirm correction",
+  "提交晨报": "Submit check-in",
+  "重试": "Retry",
+  "登录": "Sign in",
+  "账号": "Account",
+  "EP 账号": "EP account",
+  "EP 训练系统": "EP Training",
+  "EP 训练": "EP Training",
+  "登录 EP": "Sign in to EP",
+  "训练工作台": "Training",
+  "密码": "Password",
+  "使用你现有的 EP 教练或运动员账号。": "Use your coach or athlete account.",
+  "当前密码": "Current password",
+  "新密码": "New password",
+  "注册教练账号": "Create coach account",
+  "设置新密码": "Set new password",
+  "更新密码": "Update password",
+  "请允许 JavaScript 后打开 EP 训练工作台。": "Enable JavaScript to open EP.",
+  "正在加载 EP 训练工作台…": "Loading EP…",
+  "处理中…": "Working…",
+  "全部": "All",
+  "运动员 / 课程": "Find",
+  "我的页面": "My pages",
+  "查看数据读取状态": "View sync status",
+  "打开工作台导航": "Open navigation",
+  "关闭工作台导航": "Close navigation",
+  "我的账号": "My account",
+  "团队训练": "Team training",
+  "关闭对话框": "Close dialog",
+  "重新加载": "Reload",
+  "更正": "Correct",
+  "帮助": "Help",
+  "学员名单": "Athletes",
+  "姓名": "Name",
+  "个人资料": "Profile",
+  "登出": "Sign out",
+  "本地模拟": "Local demo",
+  "退出": "Exit",
+  "正在登录…": "Signing in…",
+  "今天 · 待确认": "Today · Pending",
+  "个": "items",
+  "米": "m",
+  "训练": "Training",
+  "计次": "Reps",
+  "器材需要复位，确认清场后换站": "Reset the equipment and check the area before rotating.",
+  "请假": "Excused",
+  "备注（选填）": "Notes (optional)",
+  "教练": "Coach",
+  "教练工作台": "Coach workspace",
+  "训练计划与执行": "Training plan",
+  "待教练复核": "Awaiting coach review",
+  "教练已同意": "Approved by coach",
+  "已保存并回读": "Saved and verified",
+  "核对个人版本": "Check version",
+  "已收到": "Received",
+  "版本 #": "Version #",
+  "目标": "Target",
+  "有课程待确认": "Receipt pending",
+  "，有课程待确认": ", receipt pending",
+  "，有部分完成记录": ", partially completed",
+  "，打开训练计划": ", open schedule",
+  "，全部已完成": ", complete",
+  "我的成绩": "My results",
+  "体测": "Tests",
+  "教练观察": "Coach notes",
+  "正在打开训练健康…": "Opening monitoring…",
+  "正在打开体测报告…": "Opening tests…",
+  "正在整理训练历史…": "Loading training history…",
+  "队伍名册": "Team roster",
+  "# 名运动员": "# athletes",
+  "姓名、编号、项目或级别": "Name, ID, event or level",
+  "搜索运动员": "Find an athlete",
+  "状态": "Status",
+  "全部状态": "All statuses",
+  "跟进事项": "Follow-up",
+  "全部跟进事项": "All follow-ups",
+  "名册显示方式": "Roster view",
+  "学员卡片": "Cards",
+  "每周训练": "Weekly training",
+  "本周": "This week",
+  "队伍名册和周训练状态，可左右滚动": "Roster and weekly status. Scroll horizontally.",
+  "情况": "Status",
+  "操作": "Actions",
+  "顾": "YG",
+  "在训": "Active",
+  "田径 · #米 · #米组 · 成年专项训练（模拟）": "Track · # m · # m group · Adult competitive (demo)",
+  "训练记录": "Training log",
+  "顾原 · 训练记录": "Yuan Gu · Training log",
+  "顾原 · 体测": "Yuan Gu · Tests",
+  "季": "CJ",
+  "季川 · 训练记录": "Chuan Ji · Training log",
+  "季川 · 体测": "Chuan Ji · Tests",
+  "林": "CL",
+  "林澈 · 训练记录": "Che Lin · Training log",
+  "林澈 · 体测": "Che Lin · Tests",
+  "陆": "YL",
+  "陆遥 · 训练记录": "Yao Lu · Training log",
+  "陆遥 · 体测": "Yao Lu · Tests",
+  "苏": "HS",
+  "苏禾 · 训练记录": "He Su · Training log",
+  "苏禾 · 体测": "He Su · Tests",
+  "唐": "NT",
+  "唐宁 · 训练记录": "Ning Tang · Training log",
+  "唐宁 · 体测": "Ning Tang · Tests",
+  "正在打开周期计划…": "Loading season…",
+  "查找运动员或课程": "Find an athlete or session",
+  "关闭查找": "Close search",
+  "姓名、编号、项目、课程或日期": "Name, ID, event, session or date",
+  "搜索本队": "Search team",
+  "SIM# · 田径 · #米组": "SIM# · Track · # m group",
+  "仅对本浏览器中的当前账号、当前队伍生效": "Applies to this browser, account and team",
+  "切换队伍": "Switch team",
+  "浏览训练动作": "Browse exercises",
+  "查看动态关节准备的动作详情": "View dynamic mobility",
+  "自重": "Bodyweight",
+  "查看杠铃背蹲的动作详情": "View back squat",
+  "杠铃、深蹲架": "Barbell, squat rack",
+  "查看呼吸与舒缓活动的动作详情": "View breathing and relaxation",
+  "呼吸与舒缓活动": "Breathing & relaxation",
+  "垫子": "Mat",
+  "查看连续轻松跑的动作详情": "View easy continuous run",
+  "连续轻松跑": "Easy continuous run",
+  "标线跑道、秒表": "Marked track, stopwatch",
+  "查看跑步的动作详情": "View running",
+  "跑步": "Running",
+  "标线跑道、秒表或光电计时": "Marked track, stopwatch or timing gates",
+  "查看受控节奏跑的动作详情": "View controlled tempo",
+  "受控节奏跑": "Controlled tempo run",
+  "查看死虫式的动作详情": "View dead bug",
+  "查看药球胸前推掷的动作详情": "View medicine ball chest pass",
+  "药球胸前推掷": "Medicine ball chest pass",
+  "跑道、光电计时": "Track, timing gates",
+  "查看专项重复跑的动作详情": "View event repeats",
+  "专项重复跑": "Event repeats",
+  "训练工具箱": "Toolbox",
+  "训练工具与资料": "Tools & resources",
+  "计算工具": "Calculators",
+  "参考库": "References",
+  "力量": "Strength",
+  "#RM 估算": "#RM estimate",
+  "百分比配重": "Relative load",
+  "杠铃配片": "Plate calculator",
+  "耐力": "Endurance",
+  "跑步配速": "Running pace",
+  "跑步用时": "Run time",
+  "储备心率区间": "Heart rate reserve",
+  "负荷": "Load",
+  "课后主观负荷": "Session load",
+  "体能评估": "Fitness tests",
+  "VO₂max · 心率比法": "VO₂max · HR ratio",
+  "VO₂max · # 英里跑": "VO₂max · # mi run",
+  "成人 BMI": "Adult BMI",
+  "营养": "Nutrition",
+  "宏量营养素热量": "Energy from macros",
+  "新建运动员档案": "New athlete",
+  "姓名 *": "Name *",
+  "运动员编号": "Athlete ID",
+  "个人主项": "Main event",
+  "出生日期": "Date of birth",
+  "性别": "Sex",
+  "身高（cm）": "Height (cm)",
+  "体重（kg）": "Weight (kg)",
+  "训练年限（年）": "Training years",
+  "运动等级": "Level",
+  "近期训练基线": "Recent baseline",
+  "基线来源": "Baseline source",
+  "场地器材": "Facilities & equipment",
+  "伤病史": "Injury history",
+  "预览记录": "Preview",
+  "正在打开个人计划…": "Opening personal plan…",
+  "EP · 平台管理中心": "EP · Administration",
+  "管理导航": "Admin navigation",
+  "平台": "Platform",
+  "运营总览": "Overview",
+  "训练业务统计": "Training statistics",
+  "成员与队伍": "People & teams",
+  "用户管理": "Users",
+  "队伍管理": "Teams",
+  "教练管理": "Coaches",
+  "运动员管理": "Athletes",
+  "运营服务": "Services",
+  "AI 管理": "AI usage",
+  "邮件管理": "Email",
+  "授权管理": "Access",
+  "设备与版本": "Devices & versions",
+  "系统": "System",
+  "系统监控": "System health",
+  "操作审计": "Audit log",
+  "折叠导航": "Collapse menu",
+  "平台管理中心": "Platform administration",
+
+  "内部验收": "Internal testing",
+  "刷新运营数据": "Refresh dashboard",
+  "管理员菜单": "Admin menu",
+  "至": "to",
+  "指定日期": "Custom dates",
+  "统计范围": "Date range",
+  "已绑定档案": "Linked profiles",
+  "未绑定": "Unlinked",
+  "异常账号": "Account issues",
+  "档案与账号": "Profiles & accounts",
+  "档案编号、账号或绑定状态": "Profile ID, account or link status",
+  "全部队伍": "All teams",
+  "队伍筛选": "Filter teams",
+  "档案编号": "Profile ID",
+  "队伍": "Team",
+  "入队状态": "Membership",
+  "绑定账号": "Linked account",
+  "回执 / 分配": "Logs / assignments",
+  "短跑专项组": "Sprint squad",
+  "已绑定": "Linked",
+  "核对账号": "Check account",
+  "中距离组": "Middle distance",
+  "待教练核对": "Coach review",
+  "体能训练组": "Conditioning",
+  "以区间内更新的有效分配为分母，按同队、同一档案和课程匹配回执。仅展示编号与覆盖情况。": "Coverage matches logs to active assignments updated in this range by team, profile and session. Only IDs and coverage are shown.",
+  "北京时间 ·": "UTC+8 ·",
+  "更新": "Update",
+  "教练管理 · #": "Coaches · #",
+  "搜索账号、编号或角色": "Account, ID or role",
+  "主队": "Primary team",
+  "附加队伍": "Other teams",
+  "区间排课": "Sessions",
+  "业务操作": "Activity",
+  "最近操作": "Last activity",
+  "林教练": "Coach Lin",
+  "有效": "Active",
+  "队伍权限": "Team access",
+  "陈教练": "Coach Chen",
+  "赵教练": "Coach Zhao",
+  "区间排课按创建课程次数计。业务操作按已保存的业务修订计，自": "Sessions created in range. Activity counts saved revisions since",
+  "起采集。": "onward.",
+  "账号与授权": "Account & access",
+  "账号编号": "User ID",
+  "已验证邮箱": "Verified email",
+  "注册时间": "Joined",
+  "最近登录": "Last sign-in",
+  "本期登录次数": "Sign-ins",
+  "授权起始": "Access begins",
+  "立即生效": "Immediate",
+  "授权截止": "Access ends",
+  "生效设备": "Active devices",
+  "关联档案": "Linked profile",
+  "需要设置密码": "Password required",
+  "否": "No",
+  "附加队伍权限": "Additional team access",
+  "模拟接力组": "Demo relay squad",
+  "移除访问": "Remove access",
+  "选择队伍": "Choose team",
+  "授予附加队伍权限": "Grant additional team access",
+  "授予访问": "Grant access",
+  "延长授权": "Extend access",
+  "续期日期": "New expiry",
+  "续期": "Renew",
+  "登录凭据": "Credentials",
+  "重置登录凭据": "Reset credentials",
+  "要求下次改密": "Require password change",
+  "访问控制": "Access controls",
+  "停用账号": "Disable account",
+  "永久撤销授权": "Revoke permanently",
+  "登记队伍负责人已提交": "Team lead submitted",
+  "用户管理 · #": "Users · #",
+  "身份": "Role",
+  "绑定邮箱": "Email",
+  "注册日期": "Joined",
+  "查看详情": "Details",
+  "平台管理员": "Platform admin",
+  "恢复账号已提交": "Reactivation submitted",
+  "收起目录": "Collapse",
+  "关闭导航": "Close menu",
+  "打开导航": "Open menu",
+  "模型调用": "Model calls",
+  "重试 # 次": "# retries",
+  "模型响应率": "Response rate",
+  "结果校验通过率": "Validation rate",
+  "已判定 # 次": "# evaluated",
+  "任务完成率": "Task completion",
+  "# / # 个请求": "# / # requests",
+  "待配置": "Not configured",
+  "模型": "Model",
+  "模型列表检查": "Model list",
+  "账户可用性": "Account status",
+  "合成任务": "Synthetic task",
+  "未运行": "Not run",
+  "检查连接": "Test connection",
+  "运行合成任务测试": "Run synthetic test",
+  "用量与质量": "Usage & quality",
+  "含用量回执": "Usage receipts",
+  "模型费用区间": "Model cost range",
+  "独立检索与抓取": "Search & retrieval",
+  "工具费用": "Tool cost",
+  "平均请求耗时": "Avg. latency",
+  "校验未通过": "Invalid results",
+  "失败分类": "Failure categories",
+  "未登记工具 × #": "Unknown tool × #",
+  "价格快照 ·": "Price snapshot ·",
+  "核对官方计价": "Check provider prices",
+  "模型尝试记录": "Model attempts",
+  "任务编号、模型或诊断字段": "Task ID, model or field",
+  "全部结果": "All outcomes",
+  "调用过滤": "Filter calls",
+  "通过校验": "Passed",
+  "查看诊断": "Diagnostics",
+  "结果校验失败": "Validation failed",
+  "未登记工具 · steps[#].tool": "Unknown tool · steps[#].tool",
+  "自": "Since",
+  "起采集 · 明细最多 # 条。任务完成要求最后一次结果通过校验且网关成功返回。发布和教练采用另行核对。缺少缓存或输出用量时无法估算费用。": "Up to # records. Completion requires a valid final result and successful gateway response. Verify release and coach approval separately. Cost requires detailed usage data.",
+  "队伍 · #": "Teams · #",
+  "新建队伍": "New team",
+  "队名或队伍编号": "Team name or ID",
+  "需重新指定": "Reassign",
+  "已关联": "Linked",
+  "管理": "Manage",
+  "未登记": "Not registered",
+  "负责人由管理员登记。创建教练可在队伍详情中核对。": "An admin assigns a team lead. Check team details for the founding coach.",
+  "创建队伍": "Create team",
+  "队伍名称": "Team name",
+  "移动验收组": "Mobile demo squad",
+  "输入正式队名": "Enter team name",
+  "预览创建": "Preview",
+  "平台专属入口": "Admin only",
+  "管理员登录": "Admin sign-in",
+  "管理员账号": "Admin ID",
+  "请输入专属账号": "Enter admin ID",
+  "管理密码": "Admin password",
+  "请输入管理密码": "Enter admin password",
+  "显示管理密码": "Show password",
+  "登录管理后台": "Sign in",
+  "仅限授权管理员": "Authorized administrators only",
+  "#% 同程平均速度": "#% mean speed",
+  "逐人换算": "Individual targets",
+  "趟间休息 # 秒": "Rep rest # s",
+  "# 组 × # 趟": "# sets × # reps",
+  "组间 # 秒": "Set rest # s",
+  "本人同程平均速度 #%": "#% personal mean speed",
+  "依据 Same distance, standing start, electronic gates": "Source · Same distance and standing start with gates",
+  "提示 Stay relaxed. Keep the same start and finish.": "Cue · Stay relaxed. Keep the same start and finish.",
+  "停止或复评 Stop and report discomfort or loss of control.": "Stop and report discomfort or loss of control.",
+  "停止条件": "Stop criteria",
+  "教练依据": "Coach reference",
+  "# 米/秒": "# m/s",
+  "趟间恢复 # 秒": "Rep rest # s",
+  "本人实测 # 秒": "Your test # s",
+  "同一室外合成跑道直道，站立起跑，固定起止线，光电计时": "Outdoor synthetic straight, standing start, fixed lines, timing gates",
+  "训练 #:#": "Work #:#",
+  "休息 #:#": "Rest #:#",
+  "合计 #:#": "Total #:#",
+  "实际分钟（自动计时）": "Actual minutes (timed)",
+  "时间未定": "Time TBD",
+  "# 分钟 中途停止": "# min · Stopped early",
+  "场地、器材或时间受限 Facility closed. Only the first set was completed.": "Venue, equipment or time. Facility closed. Only the first set was completed.",
+  "原安排": "Current",
+  "申请原因": "Reason",
+  "教练意见": "Coach notes",
+  "白米饭（长粒，未强化，无盐） # g（熟重": "Long-grain white rice # g (cooked",
+  "未完成": "Incomplete",
+  "EP 训练工作台 · 双端操作演示": "EP Training · Coach and Athlete",
+  "双端演示": "Coach & athlete",
+  "本地演示 · 合成数据": "Offline · Sample data",
+  "使用指南": "Guide",
+  "选择演示": "Select a workflow",
+  "操作场景": "Workflows",
+  "自定义双端演示": "Practice studio",
+  "手机与桌面启动": "App shortcuts",
+  "安装与部署": "Installation",
+  "查看方式": "View mode",
+  "分步跟做": "Walkthrough",
+  "双端实录": "Recording",
+  "当前窗口": "Active view",
+  "教练端": "Coach",
+  "运动员端": "Athlete",
+  "教练端画面": "Coach view",
+  "运动员端画面": "Athlete view",
+  "当前操作": "In focus",
+  "放大教练端": "Enlarge coach view",
+  "放大运动员端": "Enlarge athlete view",
+  "放大": "Enlarge",
+  "查看教练原图": "Open the full coach view",
+  "教练工作台实录画面": "Coach screen capture",
+  "教练端操作位置，前往下一步": "Coach action, go to next step",
+  "下一步": "Next",
+  "查看运动员原图": "Open the full athlete view",
+  "手机端实录画面": "Athlete screen capture",
+  "运动员操作位置，前往下一步": "Athlete action, go to next step",
+  "展开全部步骤": "View all steps",
+  "跳转步骤": "Jump to step",
+  "自动播放": "Autoplay",
+  "上一步": "Previous",
+  "教练和运动员同屏实录": "Coach and athlete recording",
+  "此浏览器不能直接播放视频。可下载后播放，或切到分步跟做。": "Download the video to play it locally or switch to the walkthrough.",
+  "章节": "Chapters",
+  "下载 MP4": "Save MP4",
+  "查看核验依据": "View checks",
+  "点橙色标记进入下一步，点画面放大": "Select the orange marker to advance or the screen to zoom.",
+  "自己练一次": "Try it",
+  "原始大小": "Actual size",
+  "双端演示原始截图": "Original screen capture",
+  "核验依据": "What we verified",
+  "录制环境": "Recording setup",
+  "本机临时队伍": "Temporary local team",
+  "教练端 1344 × 860，运动员端 390 × 844。两个登录会话共用同一临时业务库。演练使用虚构档案，没有接入付费模型或正式数据库。": "Two independent sessions use a temporary local database. Desktop 1344 × 860 and mobile 390 × 844. Fictional athletes only, with no paid model calls or production data.",
+  "回到第一段": "Restart",
+  "下一场景": "Next chapter",
+  "点画面放大，方向键可前后切换": "Select a screen to zoom. Use arrow keys to move between steps.",
+  "双端同步录制 · 无声视频": "Recorded sessions · Silent video",
+  "适合屏幕": "Fit screen",
+  "跟着做一次": "Follow a workflow",
+  "选择场景，点橙色标记、下一步或键盘方向键。点击画面放大，选“原始大小”后可滚动查看。手机端可手动切换两侧。分步画面取自实际录制，点击标记只会前进。": "Choose a chapter. Use Next, the orange marker or arrow keys to advance. Select an image for full resolution. Switch between roles on mobile. These are recorded views.",
+  "自己演练": "Try a session",
+  "“自定义双端演示”可在本页模拟改剂量、签收和回执。需要完整工作台时，使用源码中的“双端自由练习”，两个独立窗口可手工编排和记录。": "Use Practice studio to change a session, acknowledge it and record the work. Run npm run pair from the source folder for two independent app windows.",
+  "播放与下载": "Watch and save",
+  "“双端实录”可以按章节跳转或下载无声 MP4。浏览器不支持 H.264 时，请使用系统播放器。": "Select Recording to jump through the steps or save a silent MP4. Use your device’s media player if H.264 playback is unavailable.",
+  "手机与桌面快捷启动": "Phone and desktop shortcuts",
+  "安装与部署指南": "Installation and hosting",
+  "适用范围": "Data and privacy",
+  "仅含合成资料与本地业务回读。练习不会发布到正式站，也不会调用外部模型。请勿填写真实个人资料。": "Use fictional details. This offline walkthrough does not publish to the live site or contact a model.",
+  "短跑": "Sprint",
+  "分站": "Stations",
+  "自选动作": "Custom drill",
+  "# 米实测（秒）": "# m test (s)",
+  "趟间（秒）": "Rep rest (s)",
+  "组间（秒）": "Set rest (s)",
+  "每次外加负重（kg）": "Added load (kg)",
+  "轮数": "Rounds",
+  "站点数": "Stations",
+  "每站工作（秒）": "Work per station (s)",
+  "站间转换（秒）": "Changeover (s)",
+  "轮间恢复（秒）": "Round rest (s)",
+  "站立起跑 · 30 米加速": "Standing start · 30 m acceleration",
+  "上肢力量 · 杠铃卧推": "Upper body · Bench press",
+  "分站循环 · 技术与力量": "Circuit · Technique and strength",
+  "核心稳定 · 死虫式": "Core stability · Dead bug",
+  "编辑草稿": "Draft",
+  "教练复核": "Review",
+  "运动员签收": "Accept",
+  "填写实绩": "Record",
+  "回读与复盘": "Recap",
+  "按已确认的动作要求执行。出现不适先停止并反馈。": "Follow the agreed technique. Stop and report any discomfort.",
+  "# 轮 × # 站": "# rounds × # stations",
+  "# 组 × # 趟 × # m": "# sets × # runs × # m",
+  "# 秒 ÷ #%": "# s ÷ #%",
+  "本人同距离、同起跑与计时规程": "Same distance, start and timing protocol",
+  "工作 # 秒": "Work # s",
+  "转换 # 秒": "Transitions # s",
+  "轮间 # 秒": "Round rest # s",
+  "# kg × # 次，按外加负重计算": "# kg × # reps of external load",
+  "按实际确认组次执行": "Record the sets actually completed",
+  "# 站次": "# visits",
+  "每趟目标": "Per run",
+  "组合用时": "Total time",
+  "计划负重总量": "Volume load",
+  "计划次数": "Reps",
+  "计划量": "Planned",
+  "规定间隔": "Rest",
+  "趟间 # s": "Rep rest # s",
+  "每站 # s": "Work # s",
+  "轮间 # s": "Round rest # s",
+  "组间 # s": "Set rest # s",
+  "课型": "Session type",
+  "演示日期": "Session date",
+  "运动员代号": "Athlete alias",
+  "课名 / 动作": "Title or drill",
+
+  "执行要求与停止条件": "Instructions and stop criteria",
+  "放弃本次改动": "Discard changes",
+  "复核草稿 →": "Review draft →",
+  "实际完成量尚未核实": "Actual work still unknown",
+  "确认完成（趟）": "Runs completed",
+  "确认完成（站次）": "Stations completed",
+  "确认完成（组）": "Sets completed",
+  "有效计时（趟）": "Valid times",
+  "填入计划数量": "Use planned count",
+  "实跑 4 · 计时 2": "4 runs · 2 timed",
+  "现场反馈": "Field notes",
+  "如场地、技术、记录情况": "Venue, technique or timing details",
+  "更正原因": "Correction reason",
+  "取消更正": "Cancel correction",
+  "确认更正": "Save correction",
+  "提交模拟回执": "Submit practice log",
+  "需要补充。请核对记录和同步状态，暂不推断完成量。": "Verify the log and sync status. The actual workload is still unknown.",
+  "需要补充。先核对中断原因和现场条件，不自动补量。": "Check the reason and conditions before considering any extra work.",
+  "需要复核。核对额外执行原因，不自动增加下次剂量。": "Check the extra work before changing the next session.",
+  "保留确认量。计时覆盖不完整，不安排补跑。": "Keep all confirmed runs. Partial timing coverage does not require extra runs.",
+  "计划数量与确认量一致。训练质量仍需教练结合现场记录判断。": "The confirmed count matches the plan. Review technique and field notes with the coach.",
+  "学员回执": "Athlete log",
+  "实际": "Actual",
+  "实跑 # m": "# m completed",
+  "未附备注": "No note",
+  "待复核 v#": "Review v#",
+  "原版 v#": "Previous v#",
+  "间隔 # s": "Rest # s",
+  "这是离线计算示例。确认后只会更新本页模拟学员端。": "Offline practice. Approval only updates the athlete panel on this page.",
+  "返回编辑": "Edit again",
+  "确认模拟发布": "Publish locally",
+  "版本记录": "Version history",
+  "已模拟发布 v#": "Published locally · v#",
+  "等待本人签收。切到运动员端查看当前版本。": "Waiting for the athlete to acknowledge this version.",
+  "本人已签收，等待实绩。签收不等于完成。": "Acknowledged. Waiting for actual results.",
+  "改为新版本": "Revise session",
+  "复制为下一课": "Copy to next session",
+  "看运动员端 →": "Athlete view →",
+  "等待教练确认": "Waiting for the coach",
+  "草稿只在教练端可见。发布后，在这里签收并填写实际完成情况。": "Only the coach sees the draft. Once released, acknowledge the session and log the results here.",
+  "处方 v#": "Prescription v#",
+  "目前仍显示已发布版本，教练正在修改草稿。": "The coach is editing a draft. The previous release remains visible.",
+  "查看教练端": "Coach view",
+  "核对并签收": "Acknowledge",
+  "已回传第 # 版": "Submitted v#",
+  "实际量待核": "Actual work unknown",
+  "更正回执": "Correct log",
+  "看教练复盘 →": "Coach review →",
+  "返回演示": "Back",
+  "重置": "Reset",
+  "本页模拟 · 仅用虚构信息": "Offline practice · Use fictional data",
+  "如何打开真实双窗口？": "Open two app windows",
+  "清空本次练习和历史版本？": "Clear this practice session and its history?",
+  "确认清空": "Clear all",
+  "完整工作台请在源码目录完成安装，运行": "Install the source package, then run",
+  "。教练端和运动员端分别登录同一临时队伍，双端回读使用本机业务服务。": ". The coach and athlete sign in separately to the same temporary local team.",
+  "查看说明 ↗": "Open guide ↗",
+  "已回读": "Verified",
+  "等待反馈": "Awaiting log",
+  "原课保留": "Previous release",
+  "尚未下发": "Unpublished",
+  "待签收": "Pending",
+  "录入中": "Logging",
+  "已回传": "Submitted",
+  "刷新页面将清空本地练习": "Refreshing clears this practice session",
+  "导出演练记录": "Export log",
+  "模拟发布 v#": "Local release v#",
+  "本人签收 v#": "Acknowledged v#",
+  "新课草稿": "New draft",
+  "上一课的确认记录已保留": "Previous log retained",
+  "请填写完整，并核对数值范围。": "Complete all fields and check the allowed ranges.",
+  "有效计时不能多于实际完成趟数。": "Valid times cannot exceed completed runs.",
+  "请填写更正原因。": "Enter a correction reason.",
+  "回执 v#": "Log v#",
+  "计时 # 趟": "# timed",
+  "同程测试、个人处方快照、运动员回读和逐趟实绩": "Matched test, personal prescription, receipt and run log",
+  "个人排课、动作记录、课后反馈、回执列表": "Individual calendar, set log, session feedback and receipts",
+  "晨报记录与原对话的业务核对点": "Check-in and the original conversation’s checkpoint",
+  "赛季概要、第一周课程和发布回执": "Season overview, first week and release receipt",
+  "现场会话版本、学员本站和计时记录": "Live session version, current station and elapsed time",
+  "食物条目、餐单版本、换餐申请、本人部分实记": "Food entry, plan revision, change request and partial intake",
+  "教练导出文件、学员版快照和撤回后的下载请求": "Coach exports, athlete snapshot and download after revocation",
+  "同一相对速度，苏禾 5.40 秒，顾原 5.11 秒。": "At the same relative speed, He Su received 5.40 s and Yuan Gu received 5.11 s.",
+  "批准前不显示。顾原端未显示苏禾的目标。": "The draft was private. Yuan could only see his own target after approval.",
+  "首趟 30 米和 5.11 秒收到 accepted 回执。": "The server accepted the first 30 m in 5.11 s.",
+  "手填 0 kg 未被计划重量覆盖，次数补为 5。": "The app filled in five reps and preserved the entered 0 kg.",
+  "2 组计划中实际确认 1 组，反馈标记为中断。": "One of two sets was confirmed and the session was marked as interrupted.",
+  "RPE 3 × 10 分钟为 30 AU。教练端能查看场地原因。": "RPE 3 × 10 minutes gave 30 AU. The venue note reached the coach.",
+  "重开对话时没有把待填报状态改成已完成。": "The check-in remained pending when the conversation reopened.",
+  "教练复核到的记录编号和版本与运动员端一致。": "The record ID and version matched on both screens.",
+  "一年 365 天，53 个周入口，样例包含六场赛事。": "The season covers 365 days, 53 week entries and six meets.",
+  "三名运动员的计划负重总量分别为 400、415、430 kg。": "The three planned lifting volumes were 400, 415 and 430 kg.",
+  "发布结果经业务回读，运动员仅能查看本人执行清单。": "The published version was verified. Athletes saw only their own rotation.",
+  "教练端可见三组，运动员端只有本人一组。": "The coach saw three groups. The athlete saw one.",
+  "暂停时两端累计时间一致。模拟掉线期间，教练继续换站并延长恢复。": "Elapsed time matched at pause. The coach changed stations and extended rest while the phone was offline.",
+  "重连后处于换站阶段，已确认次数仍为 0。": "The phone rejoined the changeover with zero confirmed efforts.",
+  "早餐计划食材由 195 调整到 156 kcal，晚餐原文保留。": "The breakfast item changed from 195 to 156 kcal. Dinner stayed the same.",
+  "实际记录仅覆盖部分，约 130 kcal。餐单为 v2，实记为 v1。": "Partial intake was about 130 kcal. The menu was v2 and intake was v1.",
+  "PDF、Word、手机长图均通过文件类型与快照比对。": "PDF, Word and PNG files matched their expected formats and snapshot.",
+  "教练和学员使用同一快照，导出内容按权限区分。": "Both roles used the same snapshot with role-specific visibility.",
+  "撤回后重新下载未生成文件。": "The new download was denied after access was revoked.",
+  "EP · 快捷启动": "EP · Shortcuts",
+  "返回工作台 ↗": "Back to EP ↗",
+  "快捷启动": "App shortcuts",
+  "工作台首页": "Workspace home",
+  "生成入口": "Create shortcut",
+  "填入你自己部署的 HTTPS 根地址。仅在本页处理。": "Enter your hosted HTTPS root URL. This page processes it locally.",
+  "打开首页 ↗": "Open workspace ↗",
+  "复制地址": "Copy URL",
+  "下载 Windows .url": "Windows .url",
+  "下载 Mac .webloc": "Mac .webloc",
+  "手机扫码区": "Mobile QR code",
+  "网页入口二维码": "Workspace QR code",
+  "用手机相机扫码打开首页": "Scan to open on your phone",
+  "添加到设备": "Add to your device",
+  "选择设备": "Select a device",
+  "请在训练工作台首页操作。添加图标不会创建账号，打开后仍需登录与联网。不要分享含个人资料、邀请或登录凭据的链接。": "Start from the workspace home page. You still need an account and internet access. Never share links containing personal information, invitations or credentials.",
+  "EP · 仅生成网页入口": "EP · Web shortcuts only",
+  "二维码组件许可": "QR component license",
+  "第三方说明": "Third-party notices",
+  "用 Safari 打开 EP 首页，点“分享”。部分布局需要先点“更多”。": "Open EP in Safari and tap Share. You may need to tap More first.",
+  "选择“添加到主屏幕”。若没看到，先在“编辑操作”中启用。": "Choose Add to Home Screen. Enable it in Edit Actions if it is missing.",
+  "有“作为网页 App 打开”时可开启，确认图标名称后轻点“添加”。": "Enable Open as Web App if available. Confirm the name and tap Add.",
+  "Apple 使用说明 ↗": "Apple support ↗",
+  "用 Chrome 打开 EP 首页，点右上角 ⋮。": "Open EP in Chrome and tap the three dots in the top right.",
+  "选择“添加到主屏幕”或“安装并创建快捷方式”。": "Select Add to Home screen or the installation shortcut.",
+  "按浏览器提示选择“安装”或“创建快捷方式”，确认后从主屏幕启动。": "Choose Install or Create shortcut, then open EP from the home screen.",
+  "Chrome 使用说明 ↗": "Chrome help ↗",
+  "在 Chrome 中打开 EP 首页。": "Open the EP home page in Chrome.",
+  "点右上角 ⋮，选择“投放、保存和分享”中的“创建快捷方式”。": "Open the top-right menu. Under Cast, save and share, choose Create shortcut.",
+  "也可下载上面的 .url 文件，核对目标域名后移到桌面，双击打开。": "You can also download the .url file above. Verify its destination and move it to your desktop.",
+  "在 Mac 上用 Safari 打开 EP 首页。": "Open the EP home page in Safari on Mac.",
+  "在支持的系统上选择“文件”中的“添加到程序坞”，核对站点名称并添加。": "If available, choose File → Add to Dock. Confirm the name and click Add.",
+  "如需桌面文件，将地址栏网址拖到桌面，或使用上方的 .webloc 下载。": "Drag the site address to your desktop or download the .webloc file above.",
+  "请核对下方域名。二维码及快捷方式不含登录信息，未检测站点可用性。": "Verify the domain. The QR code contains no sign-in details. Site availability has not been tested.",
+  "请填入本站 HTTPS 首页域名，不含账号、子路径、参数或锚点。仅接受域名，中文域名请用 Punycode。": "Enter the HTTPS domain only. Remove credentials, paths, parameters and fragments. Use Punycode for international domains.",
+  "更改了地址，请重新生成。": "Address changed. Create the shortcut again.",
+  "请仅粘贴一行首页地址。": "Paste a single line containing the home URL.",
+  "已复制首页地址。": "Home URL copied.",
+  "已选中网址，请使用系统复制。": "URL selected. Use your device’s Copy command.",
+  "本机练习地址只能在本机使用。要给手机添加入口，请输入可访问的 HTTPS 站点首页。": "Local practice only works on this computer. For phone access, enter a reachable HTTPS site.",
+};
+Object.defineProperty(globalThis,'epEnglishStrings',{value:Object.freeze(strings),configurable:true});
+})();
+
+</script><script>// EP presentation layer. Never write to input values, team data, model context or saved records.
+'use strict';
+(()=>{
+if(typeof document==='undefined'||window.EPLocale)return;
+const dict=window.epEnglishStrings||{},own=(s,k)=>Object.prototype.hasOwnProperty.call(s,k);
+const pref='ep.ui.locale.v2';
+const accepts=v=>v==='en'||v==='zh';
+const param=new URLSearchParams(location.search).get('lang');
+const stored=()=>{try{return localStorage.getItem(pref)}catch{return null}};
+let language=accepts(param)?param:stored()==='en'?'en':document.documentElement.lang==='en'?'en':'zh';
+const patterns=[
+ [/^已请求下载第 (\d+) 版 · 快照 (\S+) · 未对外发送$/,'Download requested · v$1 · Snapshot $2 · Not shared'],
+ [/^快照 ([A-Za-z0-9_-]+)$/,'Snapshot $1'],
+ [/^(\d+) 年 (\d+) 月 (\d+) 日，星期(.)$/,(_,y,m,d,w)=>[y,m,d].join('-')+' · '+tr('周'+w)],
+ [/^(\d{4}-\d\d-\d\d) 星期(.)，(\d+) 节(课|课程)(.*)$/,(_,day,w,n,unit,suffix)=>day+' '+tr('周'+w)+' · '+n+(n==='1'?' session':' sessions')+tr(suffix)],
+ [/^(\d{4}-\d\d-\d\d) 周(.)，(.+)$/,(_,day,w,suffix)=>day+' '+tr('周'+w)+' · '+tr(suffix)],
+ [/^(\d+-\d+) 周(.)$/,(_,day,w)=>tr('周'+w)+' '+day],
+ [/^(\d+) 天后$/,'In $1 days'],
+ [/^(\d+) 月$/,(_,m)=>['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m]||m],
+ [/^在 (.+) 新建课程$/,'New session · $1'],
+ [/^(.+)（本地模拟）$/,(_,t)=>tr(t)+' (demo)'],
+ [/^第 (\d+) 轮$/,'Round $1'],[/^第 (\d+) 组$/,'Set $1'],
+ [/^第 (\d+) 趟$/,'Rep $1'],[/^第 (\d+) 次$/,'Attempt $1'],
+ [/^切换队伍，当前(.+)$/,(_,v)=>'Switch team · '+tr(v)],
+ [/^选择(.+)$/,(_,v)=>'Select '+tr(v)],
+ [/^查看(.+)的动作详情$/,(_,v)=>'View '+tr(v)],
+ [/^核对「(.+)」并继续$/,(_,v)=>'Check '+tr(v)+' and continue'],
+ [/^(.+) · 等待运动员本人提交$/,(_,v)=>tr(v)+' · Waiting for check-in'],
+ [/^(\d+) 人$/,(_,n)=>n==='1'?'1 athlete':n+' athletes'],
+ [/^(\d+) (节课|节课程|节)$/,(_,n)=>n==='1'?'1 session':n+' sessions'],
+ [/^(\d+) (组|次|趟)$/,(_,n,u)=>n+' '+({组:'set',次:'rep',趟:'run'}[u])+(n==='1'?'':'s')],
+ [/^(\d+(?:\.\d+)?) 米$/,'$1 m'],[/^(\d+(?:\.\d+)?) 分钟$/,'$1 min'],
+ [/^(.+?)（选填）$/,(_,t)=>tr(t)+' (optional)'],
+ [/^(.+?)（必填）$/,(_,t)=>tr(t)+' (required)']
+];
+function exact(s){
+ if(own(dict,s))return dict[s];
+ const slots=[];
+ const key=s.replace(/[0-9]+(?:\.[0-9]+)?/g,n=>{slots.push(n);return '#'});
+ if(!slots.length||!own(dict,key))return;
+ let i=0,needed=(key.match(/#/g)||[]).length-slots.length;
+ return dict[key].replace(/#/g,()=>needed-->0?'#':slots[i++]);
+}
+const han=/[\u3400-\u9fff]/;
+function tr(s){
+ if(!s||!han.test(s))return s;
+ if(s.startsWith('更正原因 '))return 'Reason · '+s.slice(5);
+ if(/^计时 \d+ 趟 /.test(s))return s.replace(/^计时 (\d+) 趟 /,'$1 timed · ');
+ if(s.length>4000)return s;
+ if(s.length>17&&s.endsWith(' 返回原对话，可重新核对这一步。'))return tr(s.split(' 返回原对话，可重新核对这一步。')[0])+' Return to the conversation to check this step again.';
+ for(const [r,f] of patterns.slice(0,4))if(r.test(s))return s.replace(r,f);
+ if(/^\d+ (?:月|人|节课|节课程|节|组|次|趟)$/.test(s))for(const [r,f] of patterns)if(r.test(s))return s.replace(r,f);
+ const fixed=exact(s);if(fixed!==undefined)return fixed;
+ for(const [r,f] of patterns.slice(4))if(r.test(s))return s.replace(r,f);
+ if(s.includes(' · '))return s.split(' · ').map(tr).join(' · ').replace(/(FDC \d+)）/g,'$1)');
+ if(s.includes('、'))return s.split('、').map(tr).join(', ');
+ if(s.includes(' / '))return s.split(' / ').map(tr).join(' / ');
+ if(/^[^：]+：/.test(s)){const [k,...v]=s.split('：');if(exact(k))return exact(k)+' · '+tr(v.join('：'))}
+ if(/^[＋‹›✓·•] /.test(s))return s.slice(0,2)+tr(s.slice(2));
+ return s;
+}
+function translate(s){
+ if(typeof s!=='string'||!han.test(s))return s;
+ const value=s.trim(),out=tr(value.replace(/\s+/g,' '));
+ return out===value.replace(/\s+/g,' ')?s:s.slice(0,s.indexOf(value))+out+s.slice(s.indexOf(value)+value.length);
+}
+const records=new WeakMap(),attrs=['placeholder','aria-label','aria-description','title','alt','aria-valuetext','data-label','data-mobile-label'];
+function localize(node,key,value,set){
+ if(value==null)return;
+ let record=records.get(node);
+ const old=record?.get(key);
+ if(old&&old.display===value){
+  if(language==='zh'){record.delete(key);set(old.original)}
+  return;
+ }
+ if(old)record.delete(key);
+ if(language!=='en'||!han.test(value))return;
+ const result=translate(value);
+ if(result===value)return;
+ if(!record){record=new Map();records.set(node,record)}
+ record.set(key,{original:value,display:result});
+ set(result)
+}
+function update(node){
+ if(node.nodeType===3){
+   const p=node.parentElement;
+   if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE|KBD)$/.test(p.tagName)||p.isContentEditable||p.closest('[translate=no],[data-original-content]'))return;
+   if(language==='en'&&p.tagName==='OPTION'&&!p.hasAttribute('value')&&han.test(node.data))p.value=p.textContent;
+   localize(node,'text',node.data,v=>node.data=v);
+ }else if(node.nodeType===1){
+   if(node.matches('[data-ep-lang]')){
+     const label=language==='en'?'Switch to Chinese':'切换为英文';
+     node.setAttribute('aria-label',label);
+     node.title=label;
+     const lang=language==='en'?'ZH':'EN';
+     if(node.textContent!==lang)node.textContent=lang;
+     node.setAttribute('aria-pressed',String(language==='en'));
+     return;
+   }
+   if(!node.hasAttributes())return;
+   for(const a of attrs)if(node.hasAttribute(a))localize(node,a,node.getAttribute(a),v=>node.setAttribute(a,v));
+ }
+}
+function sweep(root){
+ if(!root||!root.isConnected)return;
+ update(root);if(root.nodeType===3)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+ let n;while((n=walker.nextNode()))update(n);
+}
+let changing=false;
+function set(lang,remember=true){
+ if(!accepts(lang)||changing)return;
+ changing=true;
+ try{
+  language=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';
+  if(remember)try{localStorage.setItem(pref,lang)}catch{}
+  if(remember&&accepts(new URLSearchParams(location.search).get('lang'))){
+   try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(history.state,'',u.href)}catch{}
+  }
+  sweep(document.documentElement);
+  const tag=document.querySelector('meta[name=apple-mobile-web-app-title]');
+  if(tag)tag.content=lang==='en'?'EP Training':'EP 训练';
+  window.dispatchEvent(new CustomEvent('ep-language',{detail:{lang}}));
+ }finally{changing=false}
+}
+window.EPLocale=Object.freeze({get current(){return language},set,translate,local:s=>language==='en'?translate(s):s});
+document.documentElement.lang=language==='en'?'en':'zh-CN';
+const observer=new MutationObserver(list=>{
+ const roots=new Set();
+ for(const r of list){
+  if(r.type==='childList'){for(const node of r.addedNodes)roots.add(node)}
+  else if(r.target.isConnected&&!r.target.hasAttribute?.('data-ep-lang'))update(r.target);
+ }
+ for(const root of roots)if(!roots.has(root.parentNode))sweep(root)
+});
+observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+document.addEventListener('click',e=>{
+ const button=e.target.closest?.('[data-ep-lang]');
+ if(!button)return;
+ e.preventDefault();e.stopPropagation();
+ set(language==='en'?'zh':'en');
+},true);
+document.addEventListener('DOMContentLoaded',()=>set(language,false),{once:true});
+if(document.readyState!=='loading')set(language,false);
+})();
+</script>
+</head>
+<body>
+<header><div><span class="brand"><svg aria-hidden="true" viewBox="200 130 1140 865"><path fill="#fff" d="M213 143 1071 504l78 103h173L805 866l254-236-315-118Z"/><path fill="#ff8a36" d="m238 500 674 169-142 176-250 136 45-129-155 14 255-110-73 151 152-170Z"/></svg>EP</span><b>训练工作台</b><button type="button" data-ep-lang>EN</button><a href="./index.html" id="back">返回工作台 ↗</a></div></header>
+<main>
+<h1>快捷启动</h1>
+<section class="address">
+  <div><label for="entry">工作台首页</label>
+  <form id="form" novalidate><input id="entry" type="url" placeholder="https://training.example.org/" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="primary">生成入口</button></form>
+  <p id="hint" role="status">填入你自己部署的 HTTPS 根地址。仅在本页处理。</p>
+  <div id="actions" hidden>
+    <output id="resolved"></output>
+    <div class="actions"><a id="open" target="_blank" rel="noopener noreferrer">打开首页 ↗</a><button type="button" id="copy">复制地址</button></div>
+    <div class="files"><button id="win" type="button">下载 Windows .url</button><button id="mac" type="button">下载 Mac .webloc</button></div>
+  </div></div>
+  <aside><div class="empty" id="blank"><svg viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M6 31V6h25M59 6h25v25M84 59v25H59M31 84H6V59"/><path d="M23 23h12v12H23zm32 0h12v12H55zM23 55h12v12H23zm29 0h7v7h9"/></svg><span>手机扫码区</span></div>
+  <figure hidden id="code"><canvas width="300" height="300" aria-label="网页入口二维码"></canvas><figcaption>用手机相机扫码打开首页</figcaption></figure></aside>
+</section>
+<section class="how">
+  <h2>添加到设备</h2>
+  <div class="devices" role="group" aria-label="选择设备"><button data-tab="ios">iPhone / iPad</button><button data-tab="android">Android</button><button data-tab="windows">Windows</button><button data-tab="mac">Mac</button></div>
+  <article id="instructions" aria-live="polite"></article>
+  <p class="footnote">请在训练工作台首页操作。添加图标不会创建账号，打开后仍需登录与联网。不要分享含个人资料、邀请或登录凭据的链接。</p>
+</section>
+<footer>EP · 仅生成网页入口　<a href="https://github.com/gtanner/qrcode-terminal" target="_blank" rel="noopener noreferrer">二维码组件许可</a><details><summary>第三方说明</summary><pre id="notices">QRCode for JavaScript © 2009 Kazuhiko Arase · MIT
+qrcode-terminal 0.12.0 · Apache-2.0
+QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word &quot;QR Code&quot; is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+</pre></details></footer>
+</main><script>/* QRCode for JavaScript, (c) 2009 Kazuhiko Arase (MIT), in qrcode-terminal 0.12.0 (Apache-2.0, see LICENSE).
+Source: https://github.com/gtanner/qrcode-terminal/tree/v0.12.0/vendor/QRCode
+Changes in EP: bundled the unmodified vendor modules in a private browser module loader without eval.
+QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+ */
+(()=>{
+const modules=Object.create(null), map=Object.create(null);
+map['./QR8bitByte']=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+map['./QRBitBuffer']=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+map['./QRErrorCorrectLevel']=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+map['./QRMaskPattern']=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+map['./QRMath']=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+map['./QRMode']=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+map['./QRPolynomial']=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+map['./QRRSBlock']=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+map['./QRUtil']=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+map['./index']=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function require(name){
+ if(!modules[name]){modules[name]={exports:{}};map[name](modules[name],require);}
+ return modules[name].exports;
+}
+window.epQR=address=>{
+  const QR=require('./index');
+  const qr=new QR(-1,require('./QRErrorCorrectLevel').M);
+  qr.addData(address);qr.make();return qr.modules;
+};
+})();
+</script><script>'use strict';
+(() => {
+ const $=id=>document.getElementById(id);
+ const offline=true;
+ const entries={
+  ios:[['用 Safari 打开 EP 首页，点“分享”。部分布局需要先点“更多”。','选择“添加到主屏幕”。若没看到，先在“编辑操作”中启用。','有“作为网页 App 打开”时可开启，确认图标名称后轻点“添加”。'],'Apple 使用说明','https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios'],
+  android:[['用 Chrome 打开 EP 首页，点右上角 ⋮。','选择“添加到主屏幕”或“安装并创建快捷方式”。','按浏览器提示选择“安装”或“创建快捷方式”，确认后从主屏幕启动。'],'Chrome 使用说明','https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DAndroid&hl=zh-Hans'],
+  windows:[['在 Chrome 中打开 EP 首页。','点右上角 ⋮，选择“投放、保存和分享”中的“创建快捷方式”。','也可下载上面的 .url 文件，核对目标域名后移到桌面，双击打开。'],'Chrome 使用说明','https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DDesktop&hl=zh-Hans'],
+  mac:[['在 Mac 上用 Safari 打开 EP 首页。','在支持的系统上选择“文件”中的“添加到程序坞”，核对站点名称并添加。','如需桌面文件，将地址栏网址拖到桌面，或使用上方的 .webloc 下载。'],'Apple 使用说明','https://support.apple.com/zh-cn/104996']
+ };
+ function select(id){
+  const [steps,name,url]=entries[id];
+  for(const tab of document.querySelectorAll('[data-tab]'))tab.setAttribute('aria-pressed',String(id===tab.dataset.tab));
+  const list=document.createElement('ol');
+  for(const text of steps){const li=document.createElement('li');li.textContent=text;list.append(li)}
+  const reference=document.createElement('a');
+  Object.assign(reference,{href:url,textContent:name+' ↗',target:'_blank',rel:'noreferrer noopener'});
+  $('instructions').replaceChildren(list,reference);
+ }
+ for(const tab of document.querySelectorAll('[data-tab]'))tab.onclick=()=>select(tab.dataset.tab);
+ const ua=navigator.userAgent;
+ select(/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Mac/.test(ua)?'mac':'windows');
+ let current='';
+ function hint(text,bad=false){$('hint').textContent=text;$('hint').toggleAttribute('data-error',bad)}
+ function reset(){
+  current='';$('actions').hidden=$('code').hidden=true;$('blank').hidden=false;$('resolved').textContent='';$('open').removeAttribute('href');
+  document.querySelector('canvas').width=300;
+ }
+ function generate(){
+  reset();
+  const typed=$('entry').value.trim();
+  try{
+   if(!/^https:\/\/[a-z0-9.-]+(?::[1-9][0-9]{0,4})?\/?$/i.test(typed)||typed.length>230)throw Error();
+   const dest=new URL(typed);
+   if(dest.pathname!=='/'||!dest.hostname.includes('.')||dest.hostname.split('.').some(v=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(v))||/^\d+$/.test(dest.hostname.split('.').at(-1)))throw Error();
+   if(!offline&&location.protocol==='https:'&&dest.origin!==location.origin)throw Error();
+   const cells=window.epQR(dest.href);
+   const n=cells.length, px=Math.max(5,Math.ceil(420/(n+8)));
+   const canvas=document.querySelector('canvas');
+   canvas.height=canvas.width=(n+8)*px;
+   const context=canvas.getContext('2d');
+   context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);
+   context.fillStyle='#102a43';
+   cells.forEach((line,y)=>line.forEach((on,x)=>{if(on)context.fillRect((x+4)*px,(y+4)*px,px,px)}));
+   current=dest.href;$('open').href=current;$('resolved').textContent=current;
+   $('actions').hidden=$('code').hidden=false;$('blank').hidden=true;
+   hint('请核对下方域名。二维码及快捷方式不含登录信息，未检测站点可用性。');
+  }catch{
+   hint('请填入本站 HTTPS 首页域名，不含账号、子路径、参数或锚点。仅接受域名，中文域名请用 Punycode。',true);
+  }
+ }
+ $('form').onsubmit=e=>{e.preventDefault();generate()};
+ $('entry').oninput=()=>{reset();hint('更改了地址，请重新生成。')};
+ $('entry').onpaste=e=>{const s=e.clipboardData?.getData('text');if(s&&/[\r\n\u0000-\u001f]/.test(s)){e.preventDefault();$('entry').value='';reset();hint('请仅粘贴一行首页地址。',true)}};
+ $('copy').onclick=async()=>{
+  if(!current)return;
+  try{await navigator.clipboard.writeText(current);hint('已复制首页地址。')}
+  catch{$('entry').focus();$('entry').select();hint('已选中网址，请使用系统复制。')}
+ };
+ function save(name,content){
+  if(!current)return;
+  const href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));
+  const a=document.createElement('a');a.download=name;a.href=href;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),2000);
+ }
+ $('win').onclick=()=>save('EP-Training.url','[InternetShortcut]\r\nURL='+current+'\r\n');
+ $('mac').onclick=()=>save('EP-Training.webloc','<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict><key>URL</key><string>'+current+'</string></dict></plist>\n');
+ if(offline)$('back').hidden=true;
+ else if(location.protocol==='https:'){$('entry').value=location.origin+'/';$('entry').readOnly=true;generate()}
+ else hint('本机练习地址只能在本机使用。要给手机添加入口，请输入可访问的 HTTPS 站点首页。');
+})();
+</script></body></html>

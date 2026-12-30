@@ -1,0 +1,304 @@
+1
+00:00:05,050 --> 00:00:10,050
+Create session
+Assign one sprint session to two athletes. The phone still shows the old schedule.
+
+2
+00:00:10,100 --> 00:00:17,650
+Set 80% speed
+Two sets of two 30 m runs. Two 90 s rests plus 210 s between sets total 390 s.
+
+3
+00:00:17,700 --> 00:00:24,600
+Compare personal targets
+Divide each 30 m test by 0.80. He Su gets 5.40 s and Yuan Gu gets 5.11 s.
+
+4
+00:00:24,650 --> 00:00:29,650
+Review both tests
+Check the distance and timing protocol before approval. The draft remains private.
+
+5
+00:00:29,700 --> 00:00:35,300
+Read your target
+Yuan sees 5.11 s per run. Check both rest intervals and version numbers.
+
+6
+00:00:35,350 --> 00:00:40,350
+Acknowledge delivery
+Match both timestamps. Acknowledgment confirms receipt only.
+
+7
+00:00:40,400 --> 00:00:45,400
+Log the first run
+Enter distance, time, conditions and technique for this run.
+
+8
+00:00:45,450 --> 00:00:50,500
+Check the result
+The server accepted one 30 m run in 5.11 s. Three remain open.
+
+9
+00:00:50,550 --> 00:00:55,550
+Start with Che Lin
+Check the name and date in Che’s weekly calendar.
+
+10
+00:00:55,600 --> 00:01:00,600
+Prescribe the bench press
+Two sets of five reps at 15 kg with 120 s between sets.
+
+11
+00:01:00,650 --> 00:01:05,650
+Check draft visibility
+Refresh the phone. The draft stays private until approval.
+
+12
+00:01:05,700 --> 00:01:10,700
+Verify both versions
+Check the session, exercise and load before acknowledging delivery.
+
+13
+00:01:10,750 --> 00:01:15,750
+Confirm receipt
+Both views show the same prescription and opening time.
+
+14
+00:01:15,800 --> 00:01:20,800
+Enter 0 kg
+Leave reps blank. Enter zero added weight by hand.
+
+15
+00:01:20,850 --> 00:01:25,850
+Fill only the blanks
+The app adds five reps and keeps 0 kg. Save set one.
+
+16
+00:01:25,900 --> 00:01:30,900
+Explain the interruption
+The venue closed after one set. Record 10 min at RPE 3.
+
+17
+00:01:30,950 --> 00:01:35,950
+Find the partial return
+Filter by partial completion and open Che’s entry.
+
+18
+00:01:36,000 --> 00:01:41,000
+Review the context
+10 min × RPE 3 gives 30 AU. The venue closure explains the interruption.
+
+19
+00:01:41,050 --> 00:01:45,700
+Wait for a check-in
+Enter Che’s team ID and today’s date. This request runs locally.
+
+20
+00:01:45,750 --> 00:01:50,400
+Confirm the athlete and date
+Save a checkpoint. Che submits the check-in from a separate account.
+
+21
+00:01:50,450 --> 00:01:55,100
+Reopen the task
+The check-in is pending. Recovery status remains unknown.
+
+22
+00:01:55,150 --> 00:01:59,800
+Add a field note
+Review the ratings and describe the venue change.
+
+23
+00:01:59,850 --> 00:02:04,500
+Submit the check-in
+The phone shows Che’s saved note. Return to the coach’s task.
+
+24
+00:02:04,550 --> 00:02:09,200
+Verify the same record
+The ID and revision match. The prescription stays unchanged.
+
+25
+00:02:09,250 --> 00:02:13,900
+Open the season draft
+Six meets, one locked closure and three athletes span two calendar years.
+
+26
+00:02:13,950 --> 00:02:18,600
+Review the year
+Check the phases, races and final partial week.
+
+27
+00:02:18,650 --> 00:02:23,900
+Compare lifting volume
+Individual weekly totals range from 400 to 430 kg.
+
+28
+00:02:23,950 --> 00:02:28,600
+Inspect Yuan’s plan
+His weekly total is 430 kg. Return to the squad timeline.
+
+29
+00:02:28,650 --> 00:02:33,300
+Select week one
+Open W01 in a 365-day season with 53 week entries.
+
+30
+00:02:33,350 --> 00:02:38,000
+Find the mixed session
+Check the order of three stations over two rounds.
+
+31
+00:02:38,050 --> 00:02:42,700
+Check the week
+Inspect the flagged session before returning to the calendar.
+
+32
+00:02:42,750 --> 00:02:48,600
+Approve the week
+Confirm the schedule for this temporary team.
+
+33
+00:02:48,650 --> 00:02:53,900
+Open today’s session
+The phone now shows the approved assignment.
+
+34
+00:02:53,950 --> 00:02:58,600
+Check your rotation
+Each athlete sees only their own station order.
+
+35
+00:02:58,650 --> 00:03:04,250
+Start from the published plan
+Six 30 s efforts, four 15 s changes and one 90 s break total 330 s.
+
+36
+00:03:04,300 --> 00:03:08,700
+Check starting positions
+The coach sees three groups. Each athlete sees one.
+
+37
+00:03:08,750 --> 00:03:13,750
+Start the shared clock
+The phone follows the coach’s timer. Confirm efforts separately.
+
+38
+00:03:13,800 --> 00:03:18,800
+Pause both clocks
+Elapsed time matches. Completion counts stay unchanged.
+
+39
+00:03:18,850 --> 00:03:23,850
+Simulate a disconnect
+The phone waits to sync. Actual work remains unconfirmed.
+
+40
+00:03:23,900 --> 00:03:28,900
+Extend recovery
+The coach changes stations and extends rest while the phone is offline.
+
+41
+00:03:28,950 --> 00:03:33,950
+Reconnect the phone
+The current station returns. Zero efforts have been confirmed.
+
+42
+00:03:34,000 --> 00:03:38,900
+Plan a breakfast item
+150 g of cooked rice contributes about 195 kcal.
+
+43
+00:03:38,950 --> 00:03:43,800
+Request a change
+The athlete can propose a different portion for review.
+
+44
+00:03:43,850 --> 00:03:49,350
+Try a 120 g serving
+The estimate falls to 156 kcal. Approval is pending.
+
+45
+00:03:49,400 --> 00:03:54,900
+Log actual intake
+Record 100 g of rice and 250 mL of water as partial intake.
+
+46
+00:03:54,950 --> 00:03:59,800
+Check both portions
+Confirm cooked weight. The dinner plan stays unchanged.
+
+47
+00:03:59,850 --> 00:04:04,700
+Compare revisions
+Menu v2 and intake v1 remain separate. Logged rice totals 130 kcal.
+
+48
+00:04:04,750 --> 00:04:09,650
+Choose an individual report
+Open the report center and select Che’s profile.
+
+49
+00:04:09,700 --> 00:04:14,550
+Check the sample date
+Create a snapshot. Grant access separately.
+
+50
+00:04:14,600 --> 00:04:20,100
+Export three formats
+PDF, Word and PNG share the same snapshot ID.
+
+51
+00:04:20,150 --> 00:04:25,050
+Open the shared report
+Find the report in the athlete’s account menu.
+
+52
+00:04:25,100 --> 00:04:29,950
+Inspect the athlete copy
+Private coaching notes and teammates’ details stay hidden.
+
+53
+00:04:30,000 --> 00:04:35,500
+Revoke access
+New downloads are blocked. Previously saved files stay on the device.
+
+54
+00:04:35,550 --> 00:04:39,900
+Choose a drill
+Practice with a sprint, lift, station circuit or custom movement.
+
+55
+00:04:39,950 --> 00:04:44,950
+Change the baseline
+At 80% speed, a 4.32 s test gives a 5.40 s target.
+
+56
+00:04:45,000 --> 00:04:49,400
+Review the draft
+Check distance, rest and stopping criteria before sharing.
+
+57
+00:04:49,450 --> 00:04:54,450
+Publish locally
+Both views now show the same target and version.
+
+58
+00:04:54,500 --> 00:04:59,500
+Log four runs
+Acknowledge the plan. Enter four runs with two valid times.
+
+59
+00:04:59,550 --> 00:05:04,550
+Check the return
+120 m completed. Two missing times require no extra runs.
+
+60
+00:05:04,600 --> 00:05:08,950
+Correct a measurement
+Add a reason and update the timed count. Keep the original log.
+
+61
+00:05:09,000 --> 00:05:13,400
+Export your history
+Save the practice log or return to any chapter.

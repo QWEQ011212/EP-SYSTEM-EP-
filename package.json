@@ -1,0 +1,19 @@
+{
+  "name": "ep-training-community",
+  "private": true,
+  "version": "2.0.1",
+  "description": "EP Training — local coach and athlete workbench",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node start-ep.cjs --check",
+    "unpack": "node start-ep.cjs --prepare",
+    "start": "node start-ep.cjs"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "pg": "8.23.0",
+    "@electric-sql/pglite": "0.5.8"
+  }
+}
